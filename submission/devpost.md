@@ -1,6 +1,6 @@
 # Devpost submission text (draft for the owner to paste)
 
-Placeholders in angle brackets are owner actions. Nothing below claims a URL, video or receipt that does not exist.
+Placeholders in angle brackets are owner actions. The video URL is the only one left to fill in.
 
 **Project name:** Dateline (check for a naming conflict before submitting; owner action)
 **Category:** Apps for Business Teams
@@ -43,7 +43,9 @@ Telling a real disagreement from a lookalike: a due date is not a launch date, a
 
 ## Testing and evidence
 
-Automated: unit and rule tests, a 20-case held-out set (`docs/eval-results.md`), UI tests, and resolver tests against a faked Atlassian site, including permission loss, double submit and uncertain write recovery. Exact counts and what was and was not run on a real site are in `docs/verification.md`.
+Automated: unit and rule tests, a 20-case held-out set (`docs/eval-results.md`), UI tests, and resolver tests against a faked Atlassian site, including permission loss, double submit and uncertain write recovery (78 tests in total).
+
+On a real Jira Cloud site: the app is deployed to production and installed. With five Jira issues it returned a hold verdict with two findings, created exactly one issue from a double click, marked the date conflict verified only after the source issue was edited, passed every check once Legal approval was recorded, and reopened the conflict when the old date came back. Confluence reading and two-account permission checks have not been run on a real site. Exact counts and what was and was not run on a real site are in `docs/verification.md`.
 
 ## What's next
 
@@ -51,9 +53,9 @@ Broader phrasing and language coverage, more source types, an optional read-only
 
 ## Judging links (owner fills in)
 
-- Install link: `<OWNER: Developer Console Sharing link>`
+- Install link: https://developer.atlassian.com/console/install/8c48f3aa-f131-4d72-999d-cf7880bc4f35?signature=AYABeMRauRQVyDiTFFffolInnZYAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBbLb5dlVjDY8onxd441Yj1QAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDGZRigUoTBvDCUbptQIBEIA7oDvmEZyP15pYuNd1MiMB0X04C%2BaXN4wq%2BpkVlkiLTcX2OA5tUoQ2zjAzKq6r7JFqEDiyhWg%2FdeLleswAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGkfvuMFneQRM0sXymrFWHoAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM9LvZ8Hw4%2B6Gx0dyVAgEQgDuLQglQ6d%2F%2BCqDoJUVDFGlhwP9VNLj8XFxp%2BJGrgfWMyYIqFYXo6yZK1dPhjZiBT6nGvlujkN6JVW8GWgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAUHBlOtwXCmWtVi9OLwYBiMAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAykMVXWKRFqmLhGEP8CARCAO%2Bu7pFpplw1Fp%2BVKCrdlx%2FzS77QxiqMVtDEoLzu%2BAQIubqr3TsVXVqnBkiDipkC6W4NOzI0ENZiiSUmrAgAAAAAMAAAQAAAAAAAAAAAAAAAAAGrCW%2BNsNX5RZqQvKHQsPDD%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADL3qJTJCtezWGzSaD8DSOkUGGkCaxQzB7SDh1vQlQrnP9He5QkzJ5ijFSleq9WNtbjgwaedIQ8WnxySw9j59eyWDuY%3D&product=jira&product=confluence
 - Demo video: `<OWNER: public YouTube URL, under 5 minutes>`. File to upload: `video/dateline-demo.mp4` (2:49) with `video/captions.srt`. The narration is a synthetic voice; say so in the video description
-- Repository: `<OWNER: optional, only if made public>`
+- Repository: https://github.com/Shambhavi500/Dateline
 - Judge quickstart: `submission/JUDGE_QUICKSTART.md`
 
 ## Accuracy notes for the owner

@@ -11,10 +11,10 @@
 | --- | --- | --- |
 | `config` | Initiatives: names, region, milestone, gate labels, source ids, team and role mapping | No |
 | `records:<initiative>` | Finding id, rule, title, state, fingerprint, involved source ids, short evidence lines such as "Marketing: 15 Jan 2027", timeline events | Only short normalized lines |
-| `followups:<initiative>` and `intent:<token>` | Idempotency token, Jira issue key, status, actor, time | No |
+| `followups:<initiative>` and `intent:<token>` | Idempotency token, Jira issue key, status, time | No |
 | `scan:<initiative>` | Timestamp of the last persisted scan | No |
 
-Never stored: Jira or Confluence document bodies, credentials, tokens. Nothing is written to browser storage in live mode. In the sample workspace only the last-selected sample id is kept in `localStorage`.
+Never stored: Jira or Confluence document bodies, credentials, tokens, or Atlassian account ids. Every storage write replaces who-did-it fields with the text "site user" (`src/storage/store.ts`). Nothing is written to browser storage in live mode. In the sample workspace only the last-selected sample id is kept in `localStorage`.
 
 ## Access rules
 - Global configuration changes need Jira administrator permission, checked on the server each time.
@@ -26,7 +26,7 @@ Never stored: Jira or Confluence document bodies, credentials, tokens. Nothing i
 Resolvers log a trace id and an error class. They never log issue keys, titles, document text or account ids.
 
 ## Deletion
-Removing an initiative in Settings (administrators, with a separate confirmation) deletes its configuration, records, follow-up list and scan marker. Created Jira issues stay in Jira. Uninstalling the app removes hosted storage per Forge's data lifecycle.
+Removing an initiative in Settings (administrators, with a separate confirmation) deletes its configuration, records, follow-up list, their request tokens and scan marker. Created Jira issues stay in Jira. Uninstalling the app removes hosted storage per Forge's data lifecycle.
 
 ## External calls
 None. Model use is off by design, and the app declares no egress.

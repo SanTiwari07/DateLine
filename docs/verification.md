@@ -10,7 +10,7 @@ Run on 2026-12-20 on Windows 11, Node v24.15.0, npm 11, Forge CLI 14.2.0. Base c
 | `npx tsc --noEmit -p tsconfig.json` | passed |
 | `npx vitest run` | 6 files, **75 tests passed** (after the UI redesign: new insights, lab, palette and navigation tests) |
 | `npm run ui:build` | built; main JS 375.9 kB (114.1 kB gzip) |
-| `forge lint` | **not run**: "Not logged in". Needs the owner's `forge login` |
+| `forge lint` | **not run** on this date. See the real-site section below |
 
 ## Evidence classes
 
@@ -26,7 +26,28 @@ Kept separate on purpose.
 `tests/ui.test.tsx` (7 tests) and `tests/insights.test.ts` (8 tests). After the redesign, headless Chrome screenshots at 1440x900 covered Overview, Findings, Compare, Impact preview, Timeline, What-if lab, Sources, Report, Settings, Help and the Ctrl K palette (saved in `docs/screenshots/`), with no console errors. Overview was also viewed at 390 px width. The UI is light-theme only.
 
 ### Real Atlassian site
-**None.** Not verified: deploy, install, real Jira and Confluence reads, real follow-up creation, two-account permission checks, the deep link (`extension.url`), the Confluence-optional compatibility declaration, and `forge lint`.
+Run on 2026-12-22 with Forge CLI 16.2.0 on Node 26.13.0, on a new Jira Cloud test site with one account that is also the site admin. The five issues are the records in `demo/orion-jira-records.md`.
+
+| Step | Result |
+| --- | --- |
+| `forge lint` | no issues |
+| Deploy to production | versions 2.0.0 to 2.2.0; the CLI reports them as eligible for Runs on Atlassian |
+| Install on Jira and Confluence | up to date on both |
+| First open | 2.0.0 showed a false "That initiative no longer exists" error. Fixed in 2.1.0; regression test in `tests/live-start.test.tsx` |
+| Setup wizard | found and added five real issues |
+| First check | hold, 2 findings, the training date ignored |
+| Double click on **Create task** | one Jira issue |
+| Check again without a fix | finding stayed unresolved, linked to the issue |
+| Baseline issue edited to 15 January, check again | date finding verified, 1 finding left |
+| Legal issue edited to approved, check again | all configured checks passed, 5 sources |
+| Both edits reverted, check again | date finding recurred, earlier verification kept in history |
+| Link in the follow-up text | in 2.1.0 it opened the site home page. Fixed in 2.2.0; checked in the draft preview |
+| Remove an initiative | returned to the first-run screen |
+| Installation link (Sharing) | opens the install page when signed in; signed-out visitors are asked to log in |
+
+Tests after these fixes: 7 files, **78 passed**; lint and typecheck clean.
+
+Not verified on a real site: Confluence page reads, permission checks with two accounts, the uncertain-write recovery path, and a complete install by a second account.
 
 ## Not checked
 - 200% zoom and a keyboard-only walkthrough (narrow 390 px width was looked at once, not systematically).

@@ -42,7 +42,7 @@ forge lint
 forge deploy --environment production
 ```
 
-`forge lint` may flag the manifest. Record anything it says in `docs/verification.md` and fix it. The repo has not yet been linted by Forge.
+`forge lint` may flag the manifest. Record anything it says in `docs/verification.md` and fix it. On 22 December 2026 it reported no issues.
 
 Deploying to production is a release decision. For a trial run, deploy `--environment development` first.
 

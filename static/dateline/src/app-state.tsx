@@ -107,6 +107,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const scroll = useRef<Record<string, number>>({});
   const prevBackend = useRef(backend);
   const seq = useRef(0); // a stale response never overwrites a newer scan
+  const idOwner = useRef<Backend | undefined>(undefined); // the backend the selected initiative belongs to
 
   const announce = useCallback((m: string) => setAnnouncement((p) => (p === m ? m + '\u200b' : m)), []);
 
@@ -114,9 +115,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setError(undefined);
     try {
       const s = await b.init();
+      if (b !== prevBackend.current) return undefined; // the workspace was switched while loading
       setSession(s);
       return s;
     } catch (e) {
+      if (b !== prevBackend.current) return undefined;
       setError(e instanceof ApiError ? e : new ApiError('transient', 'Could not load Dateline.'));
       return undefined;
     }
@@ -134,6 +137,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
+    seq.current++; // drop any check still running in the previous workspace
+    idOwner.current = undefined;
+    setLoading(false);
     setData(undefined);
     setInitiativeId(undefined);
     setSession(undefined);
@@ -144,8 +150,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       if (!s) return;
       const last = (() => { try { return mode === 'sample' ? localStorage.getItem('dateline.sample.last') : null; } catch { return null; } })();
       const pick = s.initiatives.find((i) => i.id === last) ?? s.initiatives[0];
-      if (mode === 'sample' && pick) setInitiativeId(pick.id);
-      if (mode === 'live' && pick) setInitiativeId(pick.id);
+      if (!pick) return;
+      idOwner.current = backend;
+      setInitiativeId(pick.id);
     });
   }, [backend, mode, loadSession]);
 
@@ -166,15 +173,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }
   }, [backend, announce]);
 
-  useEffect(() => { void runCheck(initiativeId); }, [initiativeId, runCheck]);
+  // Never check an id left over from the other workspace.
+  useEffect(() => { if (idOwner.current === backend) void runCheck(initiativeId); }, [initiativeId, runCheck, backend]);
 
   const selectInitiative = useCallback((id: string) => {
     try { if (mode === 'sample') localStorage.setItem('dateline.sample.last', id); } catch { /* ignore */ }
     setPreview(idle);
+    idOwner.current = backend;
     setInitiativeId(id);
     setRoute({ tab: 'overview' });
     setFilters(NO_FILTERS);
-  }, [mode]);
+  }, [mode, backend]);
 
   const go = useCallback((r: Route) => {
     scroll.current[JSON.stringify(route)] = window.scrollY;

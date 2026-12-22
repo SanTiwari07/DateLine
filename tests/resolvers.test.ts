@@ -177,6 +177,22 @@ describe('live resolvers against a fake site (Jira only)', () => {
     expect(Object.values(after.result.records).every((r) => r.state === 'open')).toBe(true);
   });
 
+  it('never stores account ids, and removing an initiative removes its stored data', async () => {
+    const who = '712020:acct-9f3e';
+    state.admins.add(who);
+    await call('saveInitiative', INIT, who);
+    const first = (await call('check', { initiativeId: 'orion' }, who)) as Awaited<ReturnType<typeof check>>;
+    const dateId = first.result.evaluation.findings.find((f) => f.rule === 'date')!.id;
+    const made = await call('createFollowUp', { initiativeId: 'orion', findingId: dateId, token: 'e'.repeat(32), projectKey: 'ORN', issueTypeId: '10', link: 'x', confirmedAudience: true }, who);
+    expect(made.ok).toBe(true);
+    await call('dismissFinding', { initiativeId: 'orion', findingId: dateId, reason: 'Known' }, who);
+    await call('reopenFinding', { initiativeId: 'orion', findingId: dateId }, who);
+    expect([...state.kvs.keys()].some((k) => k.startsWith('intent:'))).toBe(true);
+    expect(JSON.stringify([...state.kvs])).not.toContain(who);
+    await call('deleteInitiative', { initiativeId: 'orion' }, who);
+    expect([...state.kvs.keys()]).toEqual(['config']);
+  });
+
   it('uncertain write: no automatic repeat, reconciliation finds the issue instead of duplicating', async () => {
     const first = await check();
     const dateId = first.result.evaluation.findings.find((f) => f.rule === 'date')!.id;

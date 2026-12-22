@@ -164,12 +164,15 @@ async function call<T extends object>(fn: string, payload?: unknown): Promise<T>
   return res as T;
 }
 
-async function deepLink(findingId?: string): Promise<string> {
+/** Link back to this app's page in Jira. Only Forge's own context is used, and the server checks the site again. */
+async function deepLink(): Promise<string> {
   try {
     const { view } = await bridge();
-    const ctx = (await view.getContext()) as { siteUrl?: string; extension?: { url?: string } };
-    const base = ctx.extension?.url ?? ctx.siteUrl ?? '';
-    return findingId ? `${base}${base.includes('?') ? '&' : '?'}finding=${encodeURIComponent(findingId)}` : base;
+    const ctx = (await view.getContext()) as { siteUrl?: string; localId?: string };
+    // localId looks like ari:cloud:ecosystem::extension/<app id>/<environment id>/static/<module key>
+    const ids = /extension\/([0-9a-f-]{36})\/([0-9a-f-]{36})\//.exec(ctx.localId ?? '');
+    const site = (ctx.siteUrl ?? '').replace(/\/$/, '');
+    return ids && site ? `${site}/jira/apps/${ids[1]}/${ids[2]}` : site;
   } catch {
     return '';
   }
@@ -191,11 +194,11 @@ export function createLiveBackend(): Backend {
       return { preview: response.preview, stale: response.stale };
     },
     async prepareFollowUp(id, findingId, opts) {
-      const { prepared } = await call<{ prepared: PrepareFollowUpResponse }>('prepareFollowUp', { initiativeId: id, findingId, link: await deepLink(findingId), ...opts });
+      const { prepared } = await call<{ prepared: PrepareFollowUpResponse }>('prepareFollowUp', { initiativeId: id, findingId, link: await deepLink(), ...opts });
       return prepared;
     },
     async createFollowUp(input) {
-      const { result } = await call<{ result: CreateFollowUpResponse }>('createFollowUp', { ...input, link: await deepLink(input.findingId) });
+      const { result } = await call<{ result: CreateFollowUpResponse }>('createFollowUp', { ...input, link: await deepLink() });
       return result;
     },
     async reconcileFollowUp(id, token) {

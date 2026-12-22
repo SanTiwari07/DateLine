@@ -16,7 +16,7 @@ resources:
 app:
   runtime:
     name: nodejs22.x
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/8c48f3aa-f131-4d72-999d-cf7880bc4f35
   compatibility:
     jira:
       required: true

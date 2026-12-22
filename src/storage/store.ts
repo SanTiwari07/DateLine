@@ -9,31 +9,40 @@ export interface Config {
   initiatives: StoredInitiative[];
 }
 
+/**
+ * Account ids are personal data, so they are never stored: every write goes through here,
+ * which replaces who-did-it fields with a neutral label (this also cleans older records).
+ */
+const put = (key: string, value: unknown): Promise<void> => kvs.set(key, withoutPeople(value));
+function withoutPeople<T>(value: T): T {
+  return JSON.parse(JSON.stringify(value, (k, v: unknown) => (k === 'actor' || k === 'updatedBy' ? 'site user' : v))) as T;
+}
+
 const EMPTY: Config = { version: 1, initiatives: [] };
 
 export async function getConfig(): Promise<Config> {
   return (await kvs.get<Config>('config')) ?? EMPTY;
 }
 export async function setConfig(c: Config): Promise<void> {
-  await kvs.set('config', c);
+  await put('config', c);
 }
 export async function getRecords(initiativeId: string): Promise<Records> {
   return (await kvs.get<Records>(`records:${initiativeId}`)) ?? {};
 }
 export async function setRecords(initiativeId: string, r: Records): Promise<void> {
-  await kvs.set(`records:${initiativeId}`, r);
+  await put(`records:${initiativeId}`, r);
 }
 export async function getFollowUps(initiativeId: string): Promise<FollowUp[]> {
   return (await kvs.get<FollowUp[]>(`followups:${initiativeId}`)) ?? [];
 }
 export async function setFollowUps(initiativeId: string, f: FollowUp[]): Promise<void> {
-  await kvs.set(`followups:${initiativeId}`, f);
+  await put(`followups:${initiativeId}`, f);
 }
 export async function getLastScan(initiativeId: string): Promise<string | undefined> {
   return kvs.get<string>(`scan:${initiativeId}`);
 }
 export async function setLastScan(initiativeId: string, startedAt: string): Promise<void> {
-  await kvs.set(`scan:${initiativeId}`, startedAt);
+  await put(`scan:${initiativeId}`, startedAt);
 }
 
 /**
@@ -42,7 +51,7 @@ export async function setLastScan(initiativeId: string, startedAt: string): Prom
  */
 export async function claimIntent(token: string, intent: FollowUp): Promise<boolean> {
   try {
-    await kvs.set(`intent:${token}`, intent, { keyPolicy: 'FAIL_IF_EXISTS' });
+    await kvs.set(`intent:${token}`, withoutPeople(intent), { keyPolicy: 'FAIL_IF_EXISTS' });
     return true;
   } catch {
     return false;
@@ -52,8 +61,9 @@ export async function getIntent(token: string): Promise<FollowUp | undefined> {
   return kvs.get<FollowUp>(`intent:${token}`);
 }
 export async function putIntent(token: string, intent: FollowUp): Promise<void> {
-  await kvs.set(`intent:${token}`, intent);
+  await put(`intent:${token}`, intent);
 }
 export async function deleteInitiativeData(initiativeId: string): Promise<void> {
-  await Promise.all([kvs.delete(`records:${initiativeId}`), kvs.delete(`followups:${initiativeId}`), kvs.delete(`scan:${initiativeId}`)]);
+  const tokens = (await getFollowUps(initiativeId)).map((f) => f.token);
+  await Promise.all([...tokens.map((t) => kvs.delete(`intent:${t}`)), kvs.delete(`records:${initiativeId}`), kvs.delete(`followups:${initiativeId}`), kvs.delete(`scan:${initiativeId}`)]);
 }

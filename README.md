@@ -14,12 +14,13 @@
 <p align="center">
   <img alt="Built on Atlassian Forge" src="https://img.shields.io/badge/built_on-Atlassian_Forge-2457e6?style=flat-square">
   <img alt="Codegeist 2026, Apps for Business Teams" src="https://img.shields.io/badge/Codegeist_2026-Apps_for_Business_Teams-6d4df2?style=flat-square">
-  <img alt="75 tests passing" src="https://img.shields.io/badge/tests-75_passing-0d8a4f?style=flat-square">
+  <img alt="78 tests passing" src="https://img.shields.io/badge/tests-78_passing-0d8a4f?style=flat-square">
   <img alt="No AI model calls" src="https://img.shields.io/badge/detection-rules,_no_model-0f1b33?style=flat-square">
 </p>
 
 <p align="center">
   <a href="#would-you-press-send"><b>Take the 30-second challenge</b></a> &nbsp;·&nbsp;
+  <a href="https://developer.atlassian.com/console/install/8c48f3aa-f131-4d72-999d-cf7880bc4f35?signature=AYABeMRauRQVyDiTFFffolInnZYAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBbLb5dlVjDY8onxd441Yj1QAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDGZRigUoTBvDCUbptQIBEIA7oDvmEZyP15pYuNd1MiMB0X04C%2BaXN4wq%2BpkVlkiLTcX2OA5tUoQ2zjAzKq6r7JFqEDiyhWg%2FdeLleswAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGkfvuMFneQRM0sXymrFWHoAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM9LvZ8Hw4%2B6Gx0dyVAgEQgDuLQglQ6d%2F%2BCqDoJUVDFGlhwP9VNLj8XFxp%2BJGrgfWMyYIqFYXo6yZK1dPhjZiBT6nGvlujkN6JVW8GWgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAUHBlOtwXCmWtVi9OLwYBiMAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAykMVXWKRFqmLhGEP8CARCAO%2Bu7pFpplw1Fp%2BVKCrdlx%2FzS77QxiqMVtDEoLzu%2BAQIubqr3TsVXVqnBkiDipkC6W4NOzI0ENZiiSUmrAgAAAAAMAAAQAAAAAAAAAAAAAAAAAGrCW%2BNsNX5RZqQvKHQsPDD%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADL3qJTJCtezWGzSaD8DSOkUGGkCaxQzB7SDh1vQlQrnP9He5QkzJ5ijFSleq9WNtbjgwaedIQ8WnxySw9j59eyWDuY%3D&product=jira&product=confluence"><b>Install on Jira</b></a> &nbsp;·&nbsp;
   <a href="#run-it-in-two-minutes"><b>Run it</b></a> &nbsp;·&nbsp;
   <a href="video/dateline-demo.mp4"><b>Watch the demo (2:49)</b></a> &nbsp;·&nbsp;
   <a href="#how-it-works"><b>How it works</b></a> &nbsp;·&nbsp;
@@ -312,14 +313,21 @@ Failures return a plain, safe message with a trace id. Record contents are kept 
 | **Presentation** | [Demo video](video/dateline-demo.mp4), [captions](video/captions.srt) and the [submission text](submission/devpost.md) |
 
 > [!IMPORTANT]
-> **What is proven, and what is not.** The engine, UI and resolvers pass 75 automated tests, and the Sample workspace has been checked in a browser. The Jira and Confluence path has been tested against a **faked** Atlassian site, not yet a real one. The full record is in [`docs/verification.md`](docs/verification.md).
+> **What is proven, and what is not.** The engine, UI and resolvers pass 78 automated tests. On 22 December 2026 the full Orion story also ran on a **real Jira Cloud site**: five real issues, a HOLD verdict, one issue created from a double click, and the conflict verified only after the source changed. Confluence pages and two-account permissions have been tested against a faked site only. The full record is in [`docs/verification.md`](docs/verification.md).
+
+**Install it:** [open the installation link](https://developer.atlassian.com/console/install/8c48f3aa-f131-4d72-999d-cf7880bc4f35?signature=AYABeMRauRQVyDiTFFffolInnZYAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBbLb5dlVjDY8onxd441Yj1QAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDGZRigUoTBvDCUbptQIBEIA7oDvmEZyP15pYuNd1MiMB0X04C%2BaXN4wq%2BpkVlkiLTcX2OA5tUoQ2zjAzKq6r7JFqEDiyhWg%2FdeLleswAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGkfvuMFneQRM0sXymrFWHoAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM9LvZ8Hw4%2B6Gx0dyVAgEQgDuLQglQ6d%2F%2BCqDoJUVDFGlhwP9VNLj8XFxp%2BJGrgfWMyYIqFYXo6yZK1dPhjZiBT6nGvlujkN6JVW8GWgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAUHBlOtwXCmWtVi9OLwYBiMAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAykMVXWKRFqmLhGEP8CARCAO%2Bu7pFpplw1Fp%2BVKCrdlx%2FzS77QxiqMVtDEoLzu%2BAQIubqr3TsVXVqnBkiDipkC6W4NOzI0ENZiiSUmrAgAAAAAMAAAQAAAAAAAAAAAAAAAAAGrCW%2BNsNX5RZqQvKHQsPDD%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADL3qJTJCtezWGzSaD8DSOkUGGkCaxQzB7SDh1vQlQrnP9He5QkzJ5ijFSleq9WNtbjgwaedIQ8WnxySw9j59eyWDuY%3D&product=jira&product=confluence), choose **Get app**, and pick a Jira site you administer.
+
+<p align="center">
+  <img src="docs/readme/live-jira.png" width="720" alt="Dateline inside a real Jira Cloud site, in Live Jira mode. The verdict is hold: two customer promises differ from the baseline date and Legal sign-off is pending.">
+</p>
+<p align="center"><sub>Dateline reading real issues on a Jira Cloud test site. The launch itself is fictional.</sub></p>
 
 ## Build, test, deploy
 
 | Command | What it does |
 | :-- | :-- |
 | `npm run ui:dev` | Start the UI with the Sample workspace |
-| `npm test` | Run all 75 tests |
+| `npm test` | Run all 78 tests |
 | `npm run lint` and `npm run typecheck` | ESLint with zero warnings allowed, strict TypeScript |
 | `npm run ui:build` | Build the Custom UI that Forge serves |
 | `npm run verify` | All of the above checks, plus `forge lint` (needs `forge login`) |
@@ -395,7 +403,7 @@ Only if you review a follow-up and choose to create it. That one Jira issue is t
 - The [20-case evaluation](docs/eval-results.md) is small and synthetic. Treat it as a regression check, not an accuracy claim.
 - There is no Rovo agent, Jira issue panel or Confluence entry point.
 
-**Next:** verify on a real Atlassian site, widen the phrasing it understands, then add a Jira issue panel and a read-only Rovo briefing.
+**Next:** test Confluence pages and two-person permissions on a real site, widen the phrasing it understands, then add a Jira issue panel and a read-only Rovo briefing.
 
 </details>
 
