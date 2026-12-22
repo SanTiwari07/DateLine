@@ -1,0 +1,3 @@
+# Design
+
+Header 56 px: offset-lines mark, Dateline, workspace switch (Sample / Live), last checked, Check again. Tabs: Overview, Findings, Decisions, Settings. Compare, Impact, History live inside a finding. Colors follow Atlassian tokens with light fallbacks (#0C66E4 interactive, #AE2A19 conflict, #7F5F01 check needed, #216E4E verified). Signals always carry text plus a shape. Two dates are the largest type on the page (32 px tabular). Persistent "Preview only, no sources changed" strip during preview. Focus view hides secondary chrome. Below 760 px content width sources stack. Reduced motion respected; transitions 140 to 220 ms.
