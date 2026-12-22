@@ -12,6 +12,11 @@
 
 Dateline is a Jira app for the last check before a launch announcement goes out. It reads the issues and pages each team keeps, lines up what they say, and shows where they disagree. Built on Atlassian Forge for Codegeist 2026, in the Apps for Business Teams category.
 
+<p align="center">
+  <img src="docs/images/live-run.gif" width="100%" alt="Dateline inside Jira Cloud: a hold with two findings, one follow-up issue created, the source date corrected in Jira, the conflict verified, and all configured checks passed.">
+  <br><sub>A real run inside Jira Cloud, with the waiting time cut.</sub>
+</p>
+
 ## Launch day
 
 The Orion Plus announcement is written. Before you press send, you look at what everyone has on record:
