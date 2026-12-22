@@ -1,5 +1,7 @@
 # Asset rights
 
+This table covers the older 2:49 video, `dateline-demo.mp4`. For the current 3:17 video, see [`planning/ASSET_CREDITS.md`](planning/ASSET_CREDITS.md).
+
 | Asset | Source | License | Status |
 | --- | --- | --- | --- |
 | App UI footage (Sample workspace only, 1920x1080, with cursor, spotlight, callouts and caption effects) | Own app, recorded by `video/tools/produce.mjs` driving headless Chrome | Own | `video/dateline-demo.mp4`, 2:49, in the repo. Live-site footage not recorded |

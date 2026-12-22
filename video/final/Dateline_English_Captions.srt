@@ -1,0 +1,277 @@
+1
+00:00:00,550 --> 00:00:02,478
+Marketing has promised January fifteenth.
+
+2
+00:00:03,518 --> 00:00:06,361
+Sales is telling customers the same thing.
+
+3
+00:00:06,861 --> 00:00:08,921
+Operations is planning for
+January twenty-second.
+
+4
+00:00:10,221 --> 00:00:12,123
+And Legal hasn't signed off.
+
+5
+00:00:12,923 --> 00:00:16,131
+So, can we actually send
+the announcement today?
+
+6
+00:00:17,231 --> 00:00:20,984
+This is Dateline, a check you
+run before you press send.
+
+7
+00:00:21,294 --> 00:00:23,084
+It's built on Atlassian Forge.
+
+8
+00:00:23,647 --> 00:00:25,550
+It reads the records behind a launch,
+
+9
+00:00:25,590 --> 00:00:28,319
+and shows you where the teams disagree.
+
+10
+00:00:29,029 --> 00:00:31,039
+Right now, the answer is hold.
+
+11
+00:00:31,620 --> 00:00:33,670
+We're in the sample workspace here.
+
+12
+00:00:33,880 --> 00:00:35,410
+The records are fictional.
+
+13
+00:00:35,840 --> 00:00:37,108
+The engine is real.
+
+14
+00:00:37,908 --> 00:00:43,155
+Open the conflict, and each promise sits
+next to the exact words it came from.
+
+15
+00:00:43,565 --> 00:00:46,695
+Marketing and Sales are both
+seven days ahead of Operations.
+
+16
+00:00:47,550 --> 00:00:50,794
+There are actually four different
+dates in these records.
+
+17
+00:00:51,064 --> 00:00:54,014
+So Dateline checks what
+each date is about.
+
+18
+00:00:54,427 --> 00:00:56,547
+January twelfth is a training session.
+
+19
+00:00:57,257 --> 00:00:59,567
+January eighth comes
+from an archived plan.
+
+20
+00:00:59,917 --> 00:01:02,544
+It leaves both out, and it tells you why.
+
+21
+00:01:03,444 --> 00:01:07,024
+So, what if Operations could
+deliver on the fifteenth?
+
+22
+00:01:07,204 --> 00:01:09,874
+The what-if lab tries that date in memory.
+
+23
+00:01:10,324 --> 00:01:12,614
+Nothing in Jira or Confluence changes.
+
+24
+00:01:13,200 --> 00:01:15,900
+Both customer promises would now agree.
+
+25
+00:01:16,190 --> 00:01:17,380
+But look at Legal.
+
+26
+00:01:17,750 --> 00:01:18,750
+It's still pending.
+
+27
+00:01:19,270 --> 00:01:21,419
+Changing a date cannot grant an approval,
+
+28
+00:01:21,929 --> 00:01:23,719
+so Dateline keeps the two separate.
+
+29
+00:01:24,660 --> 00:01:29,000
+When someone needs to act, Dateline
+prepares a single Jira follow-up.
+
+30
+00:01:29,140 --> 00:01:32,770
+You see the exact text
+before anything is written.
+
+31
+00:01:33,344 --> 00:01:35,805
+Everything so far was sample data.
+
+32
+00:01:36,115 --> 00:01:39,125
+This is the same launch,
+on a real Jira site.
+
+33
+00:01:39,669 --> 00:01:42,306
+Here, we double-clicked the create button,
+
+34
+00:01:42,346 --> 00:01:44,596
+and got exactly one issue.
+
+35
+00:01:46,394 --> 00:01:48,504
+The task doesn't close the finding.
+
+36
+00:01:48,894 --> 00:01:50,544
+The source has to change.
+
+37
+00:01:50,714 --> 00:01:54,774
+So Operations updates its own
+record to January fifteenth,
+
+38
+00:01:54,834 --> 00:01:56,084
+and we check again.
+
+39
+00:01:56,588 --> 00:02:01,848
+Dateline rereads the records, and only
+then marks the conflict as verified.
+
+40
+00:02:02,622 --> 00:02:04,781
+Then Legal records its approval.
+
+41
+00:02:05,211 --> 00:02:08,501
+We check once more, and every
+configured check passes.
+
+42
+00:02:09,234 --> 00:02:11,429
+That still isn't permission to launch.
+
+43
+00:02:11,599 --> 00:02:14,149
+It tells you what was compared, and when.
+
+44
+00:02:14,519 --> 00:02:16,349
+The decision stays with a person.
+
+45
+00:02:17,359 --> 00:02:19,402
+And it isn't only about dates.
+
+46
+00:02:19,732 --> 00:02:23,802
+Back in the sample, this is Atlas,
+a partner training rollout.
+
+47
+00:02:24,152 --> 00:02:26,682
+One record says certification is required.
+
+48
+00:02:27,292 --> 00:02:28,624
+Another one waives it.
+
+49
+00:02:29,024 --> 00:02:32,903
+And two different teams are named
+as the owner of onboarding.
+
+50
+00:02:32,973 --> 00:02:35,643
+Same engine, different
+kinds of disagreement.
+
+51
+00:02:36,753 --> 00:02:39,373
+Underneath, this is an
+Atlassian Forge application,
+
+52
+00:02:39,413 --> 00:02:41,383
+with a custom interface.
+
+53
+00:02:41,793 --> 00:02:45,153
+It reads Jira, and
+Confluence if you have it,
+
+54
+00:02:45,193 --> 00:02:46,803
+with your own permissions.
+
+55
+00:02:47,233 --> 00:02:49,662
+So it only sees what you can see.
+
+56
+00:02:50,162 --> 00:02:52,359
+Eight fixed rules compare the claims.
+
+57
+00:02:52,549 --> 00:02:57,699
+There's no AI model deciding, so the same
+records always give the same answer.
+
+58
+00:02:58,262 --> 00:03:00,663
+And there are automated tests behind it,
+
+59
+00:03:00,703 --> 00:03:02,973
+including one for that second click.
+
+60
+00:03:03,923 --> 00:03:05,206
+Find the disagreement.
+
+61
+00:03:05,696 --> 00:03:07,046
+Preview the correction.
+
+62
+00:03:07,376 --> 00:03:08,606
+Verify the result.
+
+63
+00:03:09,257 --> 00:03:12,589
+Dateline helps business teams
+act on the same understanding,
+
+64
+00:03:12,629 --> 00:03:15,219
+before they make a promise to the world.

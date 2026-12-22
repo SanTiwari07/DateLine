@@ -45,6 +45,8 @@ Run on 2026-12-22 with Forge CLI 16.2.0 on Node 26.13.0, on a new Jira Cloud tes
 | Remove an initiative | returned to the first-run screen |
 | Installation link (Sharing) | opens the install page when signed in; signed-out visitors are asked to log in |
 
+The run was repeated the same evening while filming the demo video, on version 2.2.0. The project held six issues before the double click on **Create task** and seven after it (ORN-7). The baseline and Legal issues were then edited in Jira's own editor, with the same results: date finding verified, then all configured checks passed. Both issues were put back afterwards.
+
 Tests after these fixes: 7 files, **78 passed**; lint and typecheck clean.
 
 Not verified on a real site: Confluence page reads, permission checks with two accounts, the uncertain-write recovery path, and a complete install by a second account.

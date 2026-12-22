@@ -53,6 +53,6 @@ Five equally weighted criteria (20% each). Status uses only what has actually be
 
 | Proof | Where | Status |
 | --- | --- | --- |
-| Opens on the business decision | `video/storyboard.md` | Planned; no footage exists |
-| One complete workflow | Orion script | Planned |
+| Opens on the business decision | `video/planning/STORYBOARD.md` | Done in the 3:17 video |
+| One complete workflow | `video/planning/SHOT_LIST.md` | Done in the 3:17 video: hold to all checks passed, on a real Jira site |
 | Judge can try other inputs | Sample editor, Atlas and Nimbus scenarios | Verified in sample |

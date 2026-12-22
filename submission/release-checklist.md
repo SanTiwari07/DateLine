@@ -36,7 +36,7 @@ Legend: done = verified by a command or inspection; open = not done; owner = onl
 | Devpost registration and submission | owner |
 | Naming conflict check for "Dateline" | owner |
 | Sponsor-support attestation | owner |
-| Record demo video (under 5 min) | owner; scripts in `video/` |
+| Record demo video (under 5 min) | done, 3:17; see `video/README.md` |
 | Upload to public YouTube | owner |
 | Paste video URL into `submission/devpost.md` (install link is in) | owner |
 | Bonus prize | none selected |

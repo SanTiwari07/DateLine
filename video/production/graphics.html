@@ -1,0 +1,65 @@
+<!doctype html><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#fff;color:#0f1b33;font-family:Inter,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+.v{position:absolute;inset:0;display:none}.v.on{display:block}
+#flow svg{position:absolute;inset:0}
+#flow path{fill:none;stroke:#c3cee2;stroke-width:2.5}
+#flow path.b{stroke:#2457e6}
+.l{position:absolute;opacity:0;white-space:nowrap}
+.l b{display:block;font-weight:650;font-size:34px;letter-spacing:-.02em;line-height:1.2}
+.l i{display:block;font-style:normal;color:#5a6781;font-size:25px;line-height:1.5;margin-top:10px}
+.l code{display:block;font:500 25px 'JetBrains Mono',monospace;color:#2457e6;margin-top:14px}
+.top{left:140px;top:128px;font-size:54px;font-weight:700;letter-spacing:-.03em}
+#rules span{display:block;font-size:25px;line-height:1.56;color:#5a6781;opacity:0}
+#tests{background:#0f1b33;color:#8fa0c2;font:400 25px/1.72 'JetBrains Mono',monospace}
+#tests .w{position:absolute;left:140px;top:0;white-space:pre}
+#tests .ok{color:#5fd39a}#tests .hi{color:#fff}
+#tests .sum{position:absolute;left:0;right:0;bottom:0;height:250px;padding:62px 140px;background:#0f1b33;font-size:34px;color:#fff;white-space:pre}
+#end .logo{position:absolute;left:140px;top:330px;width:104px;height:104px;border-radius:28px;background:linear-gradient(135deg,#2457e6,#6d4df2);display:grid;place-items:center}
+#end h1{position:absolute;left:276px;top:322px;font-size:104px;line-height:1.1;font-weight:800;letter-spacing:-.045em}
+#end p{position:absolute;left:140px;white-space:nowrap}
+</style>
+<div id="flow" class="v">
+  <div class="l top" id="t0">A Forge app with a custom interface</div>
+  <svg viewBox="0 0 1920 1080">
+    <path id="p1" d="M470 450 C600 450 620 540 740 540"/><path id="p2" d="M470 630 C600 630 620 540 740 540"/>
+    <path id="p3" d="M740 540 H1660"/><path id="p4" class="b" d="M1660 540 C1840 540 1840 930 1600 930 H300 C190 930 190 860 190 720"/>
+    <circle id="c1" cx="790" cy="540" r="0" fill="#2457e6"/><circle id="c2" cx="1230" cy="540" r="0" fill="#2457e6"/><circle id="c3" cx="1660" cy="540" r="0" fill="#2457e6"/>
+    <path id="ar" class="b" d="M180 734 L190 718 L200 734" style="opacity:0"/>
+  </svg>
+  <div class="l" id="s1" style="left:140px;top:426px"><b>Jira issues</b></div>
+  <div class="l" id="s2" style="left:140px;top:606px"><b>Confluence pages</b><i>optional</i></div>
+  <div class="l" id="n1" style="left:780px;top:398px"><b>Read as the<br>signed-in user</b></div>
+  <div class="l" id="n1c" style="left:780px;top:560px"><code>api.asUser()</code></div>
+  <div class="l" id="n2" style="left:1220px;top:440px"><b>Eight fixed rules</b></div>
+  <div id="rules" style="position:absolute;left:1220px;top:574px"><span>Date</span><span>Readiness</span><span>Approval</span><span>Ownership</span><span>Requirement</span><span>Scope</span><span>Dependency</span><span>Decision</span></div>
+  <div class="l" id="n3" style="left:1600px;top:440px"><b>Findings</b></div>
+  <div class="l" id="n4" style="left:300px;top:866px"><b style="font-size:29px;color:#2457e6">Every recheck reads the sources again</b></div>
+</div>
+<div id="tests" class="v"><div class="w"></div><div class="sum"></div></div>
+<div id="end" class="v">
+  <div class="logo"><svg width="62" height="62" viewBox="0 0 26 26"><path d="M3 8h14M3 13h20M9 18h14" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="19" cy="8" r="2.6" fill="#fff"/></svg></div>
+  <h1>Dateline</h1>
+  <p id="e1" style="top:482px;font-size:46px;font-weight:500;letter-spacing:-.02em;color:#0f1b33">Can we send the announcement today?</p>
+  <p id="e2" style="top:690px;font-size:30px;font-weight:600;color:#2457e6">github.com/Shambhavi500/Dateline</p>
+  <p id="e3" style="top:742px;font-size:30px;color:#5a6781">Sanskar Tiwari and Shambhavi Patil</p>
+  <p id="e4" style="top:912px;font-size:23px;color:#5a6781;line-height:1.55">Filmed in the Sample workspace and on a live Jira Cloud site. All records are fictional.</p>
+</div>
+<script>
+const $=(s)=>document.querySelector(s), cl=(x)=>Math.max(0,Math.min(1,x)), eo=(x)=>1-(1-cl(x))**3, io=(x)=>{x=cl(x);return x<.5?4*x**3:1-(-2*x+2)**3/2};
+const show=(id)=>document.querySelectorAll('.v').forEach((e)=>e.classList.toggle('on',e.id===id));
+const inn=(s,t,at)=>{const e=typeof s==='string'?$(s):s,k=eo((t-at)/.55);e.style.opacity=k;e.style.transform=`translateY(${(1-k)*10}px)`;};
+const draw=(s,t,at,d)=>{const p=$(s),L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L*(1-io((t-at)/d));p.style.visibility=t>at?'visible':'hidden';};
+const dot=(s,t,at)=>$(s).setAttribute('r',9*eo((t-at)/.35));
+window.setTests=(lines,sum)=>{$('#tests .w').innerHTML=lines.map((l)=>`<div${/double click/.test(l)?' id="dbl"':''}>${l.replace(/</g,'&lt;').replace('✓','<span class="ok">✓</span>')}</div>`).join('');$('#tests .sum').textContent=sum;};
+window.render=(name,t,w)=>{show(name);
+  if(name==='flow'){inn('#t0',t,w.app);inn('#s1',t,w.jira);inn('#s2',t,w.conf);draw('#p1',t,w.jira+.2,.8);draw('#p2',t,w.conf+.2,.8);draw('#p3',t,w.user-.5,2.6+(w.rules-w.user)*.0);
+    dot('#c1',t,w.user);inn('#n1',t,w.user);inn('#n1c',t,w.user+.5);
+    dot('#c2',t,w.rules);inn('#n2',t,w.rules);document.querySelectorAll('#rules span').forEach((e,i)=>inn(e,t,w.rules+.5+i*.13));
+    dot('#c3',t,w.same-1.2);inn('#n3',t,w.same-1.2);draw('#p4',t,w.same-.2,1.7);inn('#n4',t,w.same+.7);$('#ar').style.opacity=eo((t-w.same-1.4)/.2);}
+  if(name==='tests'){const d=$('#dbl'),y=d.offsetTop,k=io((t-.1)/2.0);$('#tests .w').style.transform=`translateY(${540-250/2-y-25+(1-k)*430}px)`;d.classList.toggle('hi',t>1.6);$('#tests .w').style.opacity=1;
+    }
+  if(name==='end'){$('#end .logo').style.opacity=$('#end h1').style.opacity=1;inn('#e1',t,.5);inn('#e2',t,1.1);inn('#e3',t,1.25);inn('#e4',t,1.7);}
+};
+</script>

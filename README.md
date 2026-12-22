@@ -87,6 +87,13 @@ Nobody in that table lied. The records drifted, and one person was left to notic
 </p>
 <p align="center"><sub>Recorded in the Sample workspace: real engine, synthetic records, simulated Jira task. <a href="video/dateline-demo.mp4">Full video with narration</a> · <a href="video/captions.srt">captions</a></sub></p>
 
+**The same launch on a real Jira Cloud site:**
+
+<p align="center">
+  <img src="docs/readme/live-jira.gif" width="100%" alt="Eight stills from Dateline in Jira Cloud. The verdict is hold. Create task makes issue ORN-7, and the finding stays open. The delivery record is changed to 15 January and the finding is verified by a recheck. Legal is changed to approved and all configured checks pass.">
+</p>
+<p align="center"><sub>Stills from the live run on 22 December 2026, with waiting time cut. The Jira site, issues and results are real. The company and launch are fictional.</sub></p>
+
 | | Step | What you get |
 | :-: | :-- | :-- |
 | **1** | **Find** | Eight rules compare dates, approvals, owners, requirements, scope, dependencies and decisions across the records you choose. |
@@ -310,10 +317,10 @@ Failures return a plain, safe message with a trace id. Record contents are kept 
 | **Design** | Mission 1 above goes from first verdict to verified finding without leaving the app |
 | **Potential impact** | For the person who sends the announcement: which promises to correct, and which approval is missing |
 | **Innovation** | A what-if preview that keeps approvals independent of dates, and closure only by rereading sources. [Compared with existing tools](planner/competitive-analysis.md) |
-| **Presentation** | [Demo video](video/dateline-demo.mp4), [captions](video/captions.srt) and the [submission text](submission/devpost.md) |
+| **Presentation** | [Demo video, Sample workspace only](video/dateline-demo.mp4), the [script](video/planning/VIDEO_SCRIPT.md) and [storyboard](video/planning/STORYBOARD.md) of the new 3:17 video with live Jira footage, and the [submission text](submission/devpost.md) |
 
 > [!IMPORTANT]
-> **What is proven, and what is not.** The engine, UI and resolvers pass 78 automated tests. On 22 December 2026 the full Orion story also ran on a **real Jira Cloud site**: five real issues, a HOLD verdict, one issue created from a double click, and the conflict verified only after the source changed. Confluence pages and two-account permissions have been tested against a faked site only. The full record is in [`docs/verification.md`](docs/verification.md).
+> **What is proven, and what is not.** The engine, UI and resolvers pass 78 automated tests. On 22 December 2026 the full Orion story also ran on a **real Jira Cloud site**: five real issues, a HOLD verdict, one issue created from a double click, and the conflict verified only after the source changed. The run was repeated for the new demo video, this time editing the issues in Jira's own editor. Confluence pages and two-account permissions have been tested against a faked site only. The full record is in [`docs/verification.md`](docs/verification.md).
 
 **Install it:** [open the installation link](https://developer.atlassian.com/console/install/8c48f3aa-f131-4d72-999d-cf7880bc4f35?signature=AYABeMRauRQVyDiTFFffolInnZYAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBbLb5dlVjDY8onxd441Yj1QAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDGZRigUoTBvDCUbptQIBEIA7oDvmEZyP15pYuNd1MiMB0X04C%2BaXN4wq%2BpkVlkiLTcX2OA5tUoQ2zjAzKq6r7JFqEDiyhWg%2FdeLleswAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGkfvuMFneQRM0sXymrFWHoAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM9LvZ8Hw4%2B6Gx0dyVAgEQgDuLQglQ6d%2F%2BCqDoJUVDFGlhwP9VNLj8XFxp%2BJGrgfWMyYIqFYXo6yZK1dPhjZiBT6nGvlujkN6JVW8GWgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAUHBlOtwXCmWtVi9OLwYBiMAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAykMVXWKRFqmLhGEP8CARCAO%2Bu7pFpplw1Fp%2BVKCrdlx%2FzS77QxiqMVtDEoLzu%2BAQIubqr3TsVXVqnBkiDipkC6W4NOzI0ENZiiSUmrAgAAAAAMAAAQAAAAAAAAAAAAAAAAAGrCW%2BNsNX5RZqQvKHQsPDD%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADL3qJTJCtezWGzSaD8DSOkUGGkCaxQzB7SDh1vQlQrnP9He5QkzJ5ijFSleq9WNtbjgwaedIQ8WnxySw9j59eyWDuY%3D&product=jira&product=confluence), choose **Get app**, and pick a Jira site you administer.
 
