@@ -52,7 +52,7 @@ Broader phrasing and language coverage, more source types, an optional read-only
 ## Judging links (owner fills in)
 
 - Install link: `<OWNER: Developer Console Sharing link>`
-- Demo video: `<OWNER: public YouTube URL, under 5 minutes>`
+- Demo video: `<OWNER: public YouTube URL, under 5 minutes>`. File to upload: `video/dateline-demo.mp4` (2:49) with `video/captions.srt`. The narration is a synthetic voice; say so in the video description
 - Repository: `<OWNER: optional, only if made public>`
 - Judge quickstart: `submission/JUDGE_QUICKSTART.md`
 
