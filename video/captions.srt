@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:19,000
+Can we send the Orion announcement today? The answer is spread across Jira and Confluence.
+
+2
+00:00:20,000 --> 00:00:49,000
+Marketing promised 22 January. Sales says 18 January. Operations plans 15 January. Legal has not signed off.
+
+3
+00:00:50,000 --> 00:01:29,000
+Dateline lists the disagreements, with each promise beside its exact source text and the reason for anything it ignored.
+
+4
+00:01:30,000 --> 00:02:09,000
+Preview a baseline of 15 January. Nothing is written. Marketing and Sales would agree. Legal still blocks.
+
+5
+00:02:10,000 --> 00:02:39,000
+One guarded Jira follow-up is created, once, even if you click twice.
+
+6
+00:02:40,000 --> 00:03:09,000
+After the source is fixed, Dateline rechecks the real records before marking the finding verified.
+
+7
+00:03:10,000 --> 00:03:29,000
+Legal approves. All configured checks pass. That is not a launch approval.
+
+8
+00:03:30,000 --> 00:03:45,000
+Same engine, different scenario. Rule-based and tuned for English phrasing. Held-out results are published.
