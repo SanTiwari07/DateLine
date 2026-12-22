@@ -6,7 +6,7 @@
 
 [Launch day](#launch-day) · [Screens](#screens) · [On a real Jira site](#on-a-real-jira-site) · [How it decides](#how-it-decides) · [Architecture](#architecture) · [Run it](#run-it) · [For judges](#for-codegeist-judges)
 
-**[Install on Jira][install]**
+**[Watch the demo (3:17)](https://youtu.be/VDt0gFGrDPU)** · **[Install on Jira][install]**
 
 </div>
 
@@ -185,7 +185,7 @@ To use it on your own Jira site, open the **[install link][install]**, choose **
 
 ## For Codegeist judges
 
-Start with the [two-minute quickstart](submission/JUDGE_QUICKSTART.md).
+Watch the [3-minute demo](https://youtu.be/VDt0gFGrDPU), then follow the [two-minute quickstart](submission/JUDGE_QUICKSTART.md).
 
 | Criterion | Where to look |
 | :-- | :-- |
@@ -193,7 +193,7 @@ Start with the [two-minute quickstart](submission/JUDGE_QUICKSTART.md).
 | Design | [Screens](#screens), or the four steps under [Run it](#run-it) |
 | Potential impact | [Launch day](#launch-day): which promises to correct and which approval is missing, before customers hear anything |
 | Innovation | Trying a date never changes an approval, and only a fresh read closes a finding. [Compared with existing apps](docs/competitive-analysis.md) |
-| Presentation | [Submission text](submission/devpost.md), [video script](video/planning/VIDEO_SCRIPT.md) and [storyboard](video/planning/STORYBOARD.md) |
+| Presentation | [Demo video](https://youtu.be/VDt0gFGrDPU), [submission text](submission/devpost.md), [video script](video/planning/VIDEO_SCRIPT.md) and [storyboard](video/planning/STORYBOARD.md) |
 
 ## Reference
 

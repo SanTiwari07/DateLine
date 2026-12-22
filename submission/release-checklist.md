@@ -37,8 +37,8 @@ Legend: done = verified by a command or inspection; open = not done; owner = onl
 | Naming conflict check for "Dateline" | owner |
 | Sponsor-support attestation | owner |
 | Record demo video (under 5 min) | done, 3:17; see `video/README.md` |
-| Upload to public YouTube | owner |
-| Paste video URL into `submission/devpost.md` (install link is in) | owner |
+| Upload to public YouTube | done, https://youtu.be/VDt0gFGrDPU |
+| Paste video URL into `submission/devpost.md` (install link is in) | done |
 | Bonus prize | none selected |
 
 ## Docs
