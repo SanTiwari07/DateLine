@@ -40,3 +40,21 @@ Dateline answers one question: **can we send the Orion announcement today?** It 
 
 Also: **Findings** (filter by state, compare claims side by side), **Decisions**, **Activity** (every detection and verification with before and after), **Settings** (in the sample, edit a record's text and watch the recheck), a **Ctrl K** command palette, `g`-chord keyboard shortcuts and a **Help** page.
 
+## Try it in two minutes (no Atlassian account)
+
+```powershell
+git clone https://github.com/Shambhavi500/Dateline.git
+cd Dateline
+npm install
+npm run ui:dev -- --port 3000
+```
+
+Open <http://localhost:3000>. The **Sample workspace** runs the *real* engine in your browser on synthetic Orion, Atlas and Nimbus records. It never calls Jira, never opens a ticket and keeps edits in memory only. Try this path:
+
+1. On **Overview**, read the verdict, then **Review date conflict**.
+2. Open **Why flagged** to see what was ignored and why.
+3. Go to **What-if lab**, open the 15 Jan preview, then **Draft follow-up** and **Simulate task**.
+4. In **Settings**, edit the Operations record to say 15 January, then **Save and check again**. The finding becomes *verified*.
+5. Edit the Legal record to say the decision is approved and check again. Every configured check passes. That is not a launch approval, and Dateline says so.
+6. Press **Ctrl K**, type `atlas`, and run a different scenario through the same engine.
+
