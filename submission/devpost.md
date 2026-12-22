@@ -12,7 +12,7 @@ Can we send the announcement today? Dateline shows where launch promises disagre
 
 ## What it does
 
-A launch manager has a decision to make: the customer announcement goes out today. Marketing says 22 January, Sales says 18 January, Operations says 15 January, and Legal has not signed off. Those statements live in different Jira issues and Confluence pages.
+A launch manager has a decision to make: the customer announcement goes out today. Marketing and Sales say 15 January, Operations says 22 January, and Legal has not signed off. Those statements live in different Jira issues and Confluence pages.
 
 Dateline reads the sources a person selects, extracts date and approval statements with the exact source text, and groups the disagreements into findings. For each finding it shows who disagrees, why it was flagged, and what was deliberately ignored (a different region, a different cohort, an archived plan, a different milestone such as training).
 
