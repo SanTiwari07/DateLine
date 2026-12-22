@@ -1,31 +1,159 @@
 1
-00:00:00,000 --> 00:00:19,000
-Can we send the Orion announcement today? The answer is spread across Jira and Confluence.
+00:00:00,678 --> 00:00:01,665
+Meet Dateline:
 
 2
-00:00:20,000 --> 00:00:49,000
-Marketing promised 22 January. Sales says 18 January. Operations plans 15 January. Legal has not signed off.
+00:00:01,715 --> 00:00:04,921
+the pre-send check for launch announcements.
 
 3
-00:00:50,000 --> 00:01:29,000
-Dateline lists the disagreements, with each promise beside its exact source text and the reason for anything it ignored.
+00:00:05,976 --> 00:00:08,932
+Every launch has the same quiet problem.
 
 4
-00:01:30,000 --> 00:02:09,000
-Preview a baseline of 15 January. Nothing is written. Marketing and Sales would agree. Legal still blocks.
+00:00:08,982 --> 00:00:12,464
+Marketing and Sales promise customers one date.
 
 5
-00:02:10,000 --> 00:02:39,000
-One guarded Jira follow-up is created, once, even if you click twice.
+00:00:12,514 --> 00:00:15,395
+Operations plans to deliver on another.
 
 6
-00:02:40,000 --> 00:03:09,000
-After the source is fixed, Dateline rechecks the real records before marking the finding verified.
+00:00:15,445 --> 00:00:17,574
+And Legal has not signed off.
 
 7
-00:03:10,000 --> 00:03:29,000
-Legal approves. All configured checks pass. That is not a launch approval.
+00:00:17,624 --> 00:00:21,331
+The truth is scattered across Jira and Confluence.
 
 8
-00:03:30,000 --> 00:03:45,000
-Same engine, different scenario. Rule-based and tuned for English phrasing. Held-out results are published.
+00:00:22,382 --> 00:00:27,713
+Dateline reads the records you choose, as you, and answers on one page.
+
+9
+00:00:27,763 --> 00:00:29,153
+For Orion in India:
+
+10
+00:00:29,203 --> 00:00:29,532
+hold.
+
+11
+00:00:29,582 --> 00:00:36,579
+Two customer promises differ from the delivery baseline, and Legal sign-off is still pending.
+
+12
+00:00:37,633 --> 00:00:43,532
+Each team's promise sits beside the exact words that say it, and how many days it is off.
+
+13
+00:00:43,582 --> 00:00:49,414
+The pre-send checklist shows what is clear, what is blocking, and what is still waiting.
+
+14
+00:00:50,467 --> 00:00:55,145
+Open the date conflict to see every claim next to its source text.
+
+15
+00:00:55,195 --> 00:00:59,658
+Why flagged explains the rule, and what was ignored on purpose:
+
+16
+00:00:59,708 --> 00:01:02,380
+a training date, and an archived plan.
+
+17
+00:01:03,434 --> 00:01:06,251
+The timeline puts every date on one line.
+
+18
+00:01:06,301 --> 00:01:12,265
+Hollow markers are dates Dateline deliberately ignored, so nothing is hidden from you.
+
+19
+00:01:13,314 --> 00:01:14,812
+Now the useful part.
+
+20
+00:01:14,862 --> 00:01:20,382
+The what-if lab tries each date as the baseline and recounts, in memory.
+
+21
+00:01:20,432 --> 00:01:23,631
+With fifteen January, both promises agree.
+
+22
+00:01:23,681 --> 00:01:28,273
+Legal stays pending, because a date cannot approve anything.
+
+23
+00:01:28,323 --> 00:01:30,361
+Nothing is written to Jira.
+
+24
+00:01:31,418 --> 00:01:38,421
+When you are ready, Dateline shows exactly what it would write, then creates one Jira follow-up.
+
+25
+00:01:38,471 --> 00:01:40,919
+Click twice and you still get one.
+
+26
+00:01:40,969 --> 00:01:45,106
+In this sample workspace, it records a simulated receipt.
+
+27
+00:01:46,156 --> 00:01:48,482
+A finding closes only on evidence.
+
+28
+00:01:48,532 --> 00:01:57,356
+Operations updates its record to fifteen January, and Dateline rechecks the sources before it marks the date conflict verified.
+
+29
+00:01:58,408 --> 00:02:03,351
+Legal approves, we check again, and every configured check passes.
+
+30
+00:02:03,401 --> 00:02:07,739
+That describes what was compared, never a launch approval.
+
+31
+00:02:07,789 --> 00:02:09,932
+That decision stays with you.
+
+32
+00:02:10,984 --> 00:02:16,096
+Activity keeps every detection and verification, with before and after.
+
+33
+00:02:16,146 --> 00:02:21,547
+The report turns it into a pre-send brief you can print, copy, or download.
+
+34
+00:02:22,603 --> 00:02:24,998
+Press Control K to jump anywhere.
+
+35
+00:02:25,048 --> 00:02:27,516
+And it is not one hard-coded demo:
+
+36
+00:02:27,566 --> 00:02:32,034
+here is a different scenario, Atlas, through the same engine.
+
+37
+00:02:33,083 --> 00:02:39,788
+Dateline is deterministic and permission-aware, and it never writes without your click.
+
+38
+00:02:39,838 --> 00:02:41,497
+Find the disagreement.
+
+39
+00:02:41,547 --> 00:02:42,739
+Preview the fix.
+
+40
+00:02:42,789 --> 00:02:44,136
+Verify the result.
