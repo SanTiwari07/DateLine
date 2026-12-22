@@ -1,0 +1,15 @@
+[
+  { "id": "intro", "text": "Meet Dateline: the pre-send check for launch announcements." },
+  { "id": "s1", "text": "Every launch has the same quiet problem. Marketing and Sales promise customers one date. Operations plans to deliver on another. And Legal has not signed off. The truth is scattered across Jira and Confluence." },
+  { "id": "s2", "text": "Dateline reads the records you choose, as you, and answers on one page. For Orion in India: hold. Two customer promises differ from the delivery baseline, and Legal sign-off is still pending." },
+  { "id": "s3", "text": "Each team's promise sits beside the exact words that say it, and how many days it is off. The pre-send checklist shows what is clear, what is blocking, and what is still waiting." },
+  { "id": "s4", "text": "Open the date conflict to see every claim next to its source text. Why flagged explains the rule, and what was ignored on purpose: a training date, and an archived plan." },
+  { "id": "s5", "text": "The timeline puts every date on one line. Hollow markers are dates Dateline deliberately ignored, so nothing is hidden from you." },
+  { "id": "s6", "text": "Now the useful part. The what-if lab tries each date as the baseline and recounts, in memory. With fifteen January, both promises agree. Legal stays pending, because a date cannot approve anything. Nothing is written to Jira." },
+  { "id": "s7", "text": "When you are ready, Dateline shows exactly what it would write, then creates one Jira follow-up. Click twice and you still get one. In this sample workspace, it records a simulated receipt." },
+  { "id": "s8", "text": "A finding closes only on evidence. Operations updates its record to fifteen January, and Dateline rechecks the sources before it marks the date conflict verified." },
+  { "id": "s9", "text": "Legal approves, we check again, and every configured check passes. That describes what was compared, never a launch approval. That decision stays with you." },
+  { "id": "s10", "text": "Activity keeps every detection and verification, with before and after. The report turns it into a pre-send brief you can print, copy, or download." },
+  { "id": "s11", "text": "Press Control K to jump anywhere. And it is not one hard-coded demo: here is a different scenario, Atlas, through the same engine." },
+  { "id": "outro", "text": "Dateline is deterministic and permission-aware, and it never writes without your click. Find the disagreement. Preview the fix. Verify the result." }
+]
