@@ -201,6 +201,17 @@ In the Sample workspace the same flow runs, but step 3 records a **simulated rec
 | `manifest.yml` | `jira:globalPage`, native layout, Custom UI resource, Node 22 runtime. |
 | `planner`, `docs`, `demo`, `submission`, `video` | Plans, evidence, copyable demo records, the judge package, and the video package. |
 
+## Design decisions and trade-offs
+
+- **Rules, not a language model.** A launch manager has to trust the answer, and a reason such as "two current records disagree about the same date" can be checked in seconds. Rules also give the same result every time, with no data sent to a model. The cost is narrower understanding of free-form prose.
+- **Every claim keeps its source span.** The UI can highlight the exact words, so checking Dateline is faster than trusting it.
+- **Preview is the same engine, not a mock.** The What-if lab and the real check share one code path, so a preview cannot drift from reality.
+- **A date never approves anything.** Dates and approvals are modelled separately, which is why changing the baseline can fix a date conflict but leaves Legal pending.
+- **Closing needs evidence.** There is no "mark as fixed" button. A finding closes only when a recheck of the real sources shows it is fixed.
+- **Say less when unsure.** Unreadable sources, ambiguous dates and unparseable sentences become explicit gaps in coverage instead of silent passes.
+- **Sample mode is first class.** It runs the real engine in the browser, so anyone can try the product without an Atlassian account, and the same screens are used in the video and the tests.
+- **Light interface, hand-written CSS.** The UI is a bright, calm, multi-page layout with no UI framework dependency beyond React.
+
 ## Commands
 
 | Command | What it does |
