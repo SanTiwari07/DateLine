@@ -4,6 +4,14 @@
 
 <div align="center">
 
+[![Codegeist 2026: Apps for Business Teams](https://img.shields.io/badge/Codegeist_2026-Apps_for_Business_Teams-1D4ED8)](https://codegeist2026.devpost.com/)
+[![Built on Atlassian Forge](https://img.shields.io/badge/Built_on-Atlassian_Forge-0052CC?logo=atlassian&logoColor=white)](manifest.yml)
+[![Works in Jira Cloud](https://img.shields.io/badge/Works_in-Jira_Cloud-0052CC?logo=jira&logoColor=white)](#on-a-real-jira-site)
+[![TypeScript 6](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)](tsconfig.json)
+[![React 19](https://img.shields.io/badge/React-19-20232A?logo=react&logoColor=61DAFB)](static/dateline/src)
+[![78 tests passed](https://img.shields.io/badge/tests-78_passed-15803D?logo=vitest&logoColor=white)](docs/verification.md)
+[![Watch the demo on YouTube](https://img.shields.io/badge/Demo-3%3A17-CC0000?logo=youtube&logoColor=white)](https://youtu.be/VDt0gFGrDPU)
+
 [Launch day](#launch-day) · [Screens](#screens) · [On a real Jira site](#on-a-real-jira-site) · [How it decides](#how-it-decides) · [Architecture](#architecture) · [Run it](#run-it) · [For judges](#for-codegeist-judges)
 
 **[Watch the demo (3:17)](https://youtu.be/VDt0gFGrDPU)** · **[Install on Jira][install]**
