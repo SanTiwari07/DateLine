@@ -1,6 +1,6 @@
 # Verification record
 
-Run on 2026-12-20 on Windows 11, Node v24.15.0, npm 11, Forge CLI 14.2.0. Base commit `2094957` plus the uncommitted work recorded in the commit that adds this file.
+Run on 2026-12-20 on Windows 11, Node v24.15.0, npm 11, Forge CLI 14.2.0.
 
 ## Commands actually run
 
