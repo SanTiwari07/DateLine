@@ -16,6 +16,10 @@
 
 [`video/dateline-demo.mp4`](video/dateline-demo.mp4) is a 2 minute 49 second walkthrough with narration, captions and on-screen effects. Everything in it runs in the **Sample workspace** (synthetic records, no Jira connection), and the narration is a synthetic voice. Captions are in [`video/captions.srt`](video/captions.srt) and the script is in [`video/voiceover.md`](video/voiceover.md).
 
+## Contents
+
+[The problem](#the-problem) · [What it does](#what-it-does) · [Key ideas in plain words](#key-ideas-in-plain-words) · [A tour](#a-tour) · [The eight rules](#the-eight-rules) · [Worked example: Orion](#worked-example-orion) · [Try it in two minutes](#try-it-in-two-minutes-no-atlassian-account) · [Keyboard shortcuts](#keyboard-shortcuts) · [How it works](#how-it-works) · [Live mode: the backend](#live-mode-the-backend) · [The follow-up lifecycle](#the-follow-up-lifecycle) · [Design decisions](#design-decisions-and-trade-offs) · [Project layout](#project-layout) · [Commands](#commands) · [Testing](#testing-and-evaluation) · [Deploy](#deploy-to-your-own-atlassian-site) · [Local development](#local-development) · [FAQ](#faq) · [Privacy](#privacy-and-provenance) · [Limitations](#known-limitations) · [Roadmap](#roadmap) · [Team](#team)
+
 ## The problem
 
 Every launch has the same quiet failure. Marketing writes "available 15 January" in a campaign brief. Sales repeats it in a playbook. Operations has the real delivery plan, and it says 22 January. Legal has not signed off. Nobody lied. The records drifted, and the person who has to press *send* is left to read five pages and hope.
