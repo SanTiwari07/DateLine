@@ -58,3 +58,28 @@ Open <http://localhost:3000>. The **Sample workspace** runs the *real* engine in
 5. Edit the Legal record to say the decision is approved and check again. Every configured check passes. That is not a launch approval, and Dateline says so.
 6. Press **Ctrl K**, type `atlas`, and run a different scenario through the same engine.
 
+## How it works
+
+```
+Jira issues + optional Confluence pages        read as the signed-in user
+              |
+              v
+   plain text (ADF flattened, spans kept)
+              |
+              v
+   claim extraction  ->  8 deterministic rules  ->  findings with source spans
+              |                                              |
+              v                                              v
+   in-memory preview overlay                       one guarded Jira follow-up
+   (no writes, ever)                               (idempotent, no auto-retry)
+                                                             |
+                                                             v
+                                       recheck: verified / recurred / insufficient evidence
+```
+
+- **Deterministic and model-off.** Detection is rules, not an AI model. The same records give the same findings, and every claim carries the exact source span it came from.
+- **Permission-aware.** Reads run as the viewing user. A source the viewer cannot read is dropped, coverage is reported as incomplete, and the source is not named. Gates and baselines that depend on an unreadable source are redacted.
+- **Honest about gaps.** A sentence Dateline cannot parse is not compared, and nothing unread is described as aligned.
+- **Guarded writes.** Creating the follow-up uses an idempotency token (`FAIL_IF_EXISTS` in Forge storage), records intent first, makes a single POST with no automatic retry, and labels the issue `dateline-<12 hex>` with a `[dateline:<token>]` body marker so a recheck can find it.
+- **Verification by evidence.** Reconcile states are *verified*, *recurred*, *insufficient evidence* and *dismissed*. Only a recheck of the real sources can produce *verified*.
+
