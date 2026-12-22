@@ -34,6 +34,24 @@ Dateline answers one question: **can we send the Orion announcement today?** It 
 4. **Creates one guarded Jira follow-up.** Click twice and you still get one issue. The write is explicit, previewed first, and never retried automatically.
 5. **Verifies only by rechecking.** A finding closes only after Dateline re-reads the real sources and sees the disagreement gone. It never takes anyone's word for it.
 
+## Key ideas in plain words
+
+The app uses a small vocabulary. Knowing it makes every screen easier to read.
+
+| Term | Meaning |
+| --- | --- |
+| **Initiative** | One launch you want to check, such as "Orion Plus, India". It has a region, a milestone (for example general availability), the records to read, and any approval gates. |
+| **Source** | One record Dateline reads: a Jira issue or a Confluence page. Each source has a team and a role. |
+| **Role** | What a source is for. *Baseline* is the planning date everyone should match. A *commitment* is something promised to customers. A *gate* is an approval that must happen first. A *reference* is background that is read but not compared. |
+| **Claim** | One statement pulled out of a source, such as "launches in India on 15 January 2027". Each claim keeps the exact words and position it came from. |
+| **Baseline** | The date the delivery plan says is real. Customer promises are compared against it. |
+| **Gate** | An approval such as Legal sign-off. A pending or rejected gate blocks sending. |
+| **Finding** | A disagreement the rules found, with the claims behind it and a plain reason ("Why flagged"). |
+| **Excluded evidence** | Statements that look similar but were left out on purpose, with the reason: a different milestone, a different region, or a superseded plan. |
+| **Preview** | A what-if. Dateline changes a value in memory, recounts, and shows the result. Nothing is written anywhere. |
+| **Follow-up** | The single Jira task Dateline can create for a finding, after you review exactly what it will contain. |
+| **Recheck** | Re-reading the real sources. It is the only way a finding can become *verified*. |
+
 ## A tour
 
 | | |
