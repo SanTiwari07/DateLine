@@ -1,4 +1,4 @@
-// YouTube thumbnail: the logo and name, centred on white. Usage: PW_DIR=<dir> node render_logo_thumbnail.mjs <out.png>
+// YouTube thumbnail: the logo, centred on white. Usage: PW_DIR=<dir> node render_logo_thumbnail.mjs <out.png>
 import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; import { fileURLToPath, pathToFileURL } from 'node:url';
 const PW = process.env.PW_DIR; const { chromium } = createRequire(path.join(PW, 'x.js'))(fs.existsSync(path.join(PW, 'pc')) ? path.join(PW, 'pc') : 'playwright-core');
 const f = fs.readFileSync(path.join(PW, 'node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2')).toString('base64');
