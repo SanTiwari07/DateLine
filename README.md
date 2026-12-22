@@ -176,6 +176,18 @@ In live mode the UI talks to Forge resolver functions through the Forge bridge. 
 
 Reads use `api.asUser()`, so Dateline can only see what the person using it can see. A source that cannot be read is dropped before anything is computed, and the check is reported as incomplete without naming that source.
 
+## The follow-up lifecycle
+
+Creating a Jira task is the only write Dateline makes, and it is built to be hard to misuse.
+
+1. **Prepare.** The server builds the follow-up text. The browser chooses only the project, issue type and assignee. Source quotations, team names and dates are copied in only when the destination audience is established (the same project as every selected Jira source).
+2. **Review.** The UI shows exactly what will be written ("Draft follow-up"). Nothing has happened yet.
+3. **Create.** On click, the server first stores an *intent* under an idempotency token (`FAIL_IF_EXISTS`), then makes a **single** POST to Jira with no automatic retry. A second click, or two people clicking at once, finds the token and reuses the first result. The issue gets the label `dateline-<12 hex>` and a `[dateline:<token>]` marker in its body.
+4. **Reconcile.** If the response is lost (a timeout, for example), Dateline searches for that marker before ever offering to try again, so it cannot create a duplicate.
+5. **Recheck.** Later, Dateline re-reads the real sources. If the disagreement is gone, the finding is *verified* with before and after values. If it comes back, it is *recurred*. If sources could not be read, it stays *insufficient evidence*.
+
+In the Sample workspace the same flow runs, but step 3 records a **simulated receipt** (`SAMPLE-1`) and nothing leaves the browser.
+
 ## Project layout
 
 | Path | What lives there |
