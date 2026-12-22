@@ -288,6 +288,16 @@ Scopes requested: `read:jira-work`, `write:jira-work`, `read:jira-user`, `storag
 - Atlas and Nimbus run in the Sample workspace only. Live setup supports any initiative you configure.
 - The demo video shows the Sample workspace and a simulated task, not a real Jira issue.
 
+## Roadmap
+
+Honest next steps, in rough order. None of these is claimed as working today.
+
+1. Deploy and verify on a real Atlassian site: install, two-user permission checks, real follow-up creation, and the Confluence-optional compatibility.
+2. Broader phrasing and more languages, guided by a larger held-out set.
+3. A Jira issue panel and a Confluence contextual entry point, so the check can start where people already work.
+4. An optional read-only Rovo briefing, once it can be tested on a real tenant.
+5. More source types beyond Jira issues and Confluence pages.
+
 ## Team
 
 Built for Atlassian Codegeist 2026 by **Sanskar Tiwari** ([@SanTiwari07](https://github.com/SanTiwari07)) and **Shambhavi Patil** ([@Shambhavi500](https://github.com/Shambhavi500)).
