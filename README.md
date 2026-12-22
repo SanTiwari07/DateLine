@@ -248,6 +248,14 @@ Then open the Developer Console, **Distribution**, **Sharing**, to get the insta
 
 Scopes requested: `read:jira-work`, `write:jira-work`, `read:jira-user`, `storage:app`, `search:confluence`, `read:page:confluence`, `read:confluence-content.summary`.
 
+## Local development
+
+- Node 22 or newer and npm. The Forge runtime is `nodejs22.x`. Forge CLI 14.2.0 was used because the newest CLI refused to run on the Node version used here.
+- `npm install`, then `npm run ui:dev -- --port 3000` for the UI with the Sample workspace. Edit a source's text in **Settings** to see rechecks without any backend.
+- `npm test` runs everything once. The held-out test rewrites `docs/eval-results.md` each run, so commit it if the numbers change.
+- To add a rule: define its claim extraction in `src/domain/extract.ts`, its finding logic in `src/domain/engine.ts` (with a "Rule:" line and an "Excluded:" line in `whyFlagged`), then add positive, negative and ambiguous cases in `tests/rules.test.ts` and a held-out case in `tests/fixtures/heldout.ts`.
+- Keep `src/domain` free of I/O. It is shared by the Forge backend and the browser Sample workspace.
+
 ## Privacy and provenance
 
 - Records are read as the signed-in user and are not sent to any external service. Detection runs entirely in Atlassian's Forge runtime, with no AI model call.
