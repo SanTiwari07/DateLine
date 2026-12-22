@@ -62,6 +62,23 @@ The app uses a small vocabulary. Knowing it makes every screen easier to read.
 
 Also: **Findings** (filter by state, compare claims side by side), **Decisions**, **Activity** (every detection and verification with before and after), **Settings** (in the sample, edit a record's text and watch the recheck), a **Ctrl K** command palette, `g`-chord keyboard shortcuts and a **Help** page.
 
+## The eight rules
+
+Detection is rule based. Each rule has a narrow definition so that a finding can always be explained in one sentence, and each rule lists what it deliberately does not count.
+
+| Rule | It flags | It does not count |
+| --- | --- | --- |
+| **Date** | Two active customer commitments for one milestone that do not carry the same exact date as the chosen baseline | Other milestones, other regions, superseded plans |
+| **Readiness** | A gate (for example Legal sign-off) that is still pending or was rejected | Gates that are marked approved |
+| **Approval** | A record that says something is approved or ready while the gate record says otherwise | Gates that really are approved |
+| **Ownership** | Two current records that name different exclusive accountable owners for the same responsibility | Contributors, co-owners, owners of other workstreams |
+| **Requirement** | The same obligation required in one record and explicitly waived or prohibited in another, for the same cohort | Other cohorts, documented authorized exceptions |
+| **Scope** | A promise that includes a capability another record explicitly defers out of that release | Capabilities that are not explicitly deferred |
+| **Dependency** | A deliverable that claims a prerequisite is available while the authoritative dependency record says it is not | Prerequisites that the dependency record shows as available |
+| **Decision** | Two incompatible active decisions on one question, with no record that replaces one with the other | Decisions with an explicit replacement |
+
+Two behaviours apply to every rule. If a date is ambiguous (for example `03/09/2027`), Dateline uses the locale configured for the initiative and shows the interpretation, and if it cannot decide it raises a review item instead of guessing. And a rule only compares claims that share the same release, region, cohort and milestone.
+
 ## Try it in two minutes (no Atlassian account)
 
 ```powershell
