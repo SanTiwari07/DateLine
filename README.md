@@ -83,3 +83,16 @@ Jira issues + optional Confluence pages        read as the signed-in user
 - **Guarded writes.** Creating the follow-up uses an idempotency token (`FAIL_IF_EXISTS` in Forge storage), records intent first, makes a single POST with no automatic retry, and labels the issue `dateline-<12 hex>` with a `[dateline:<token>]` body marker so a recheck can find it.
 - **Verification by evidence.** Reconcile states are *verified*, *recurred*, *insufficient evidence* and *dismissed*. Only a recheck of the real sources can produce *verified*.
 
+## Project layout
+
+| Path | What lives there |
+| --- | --- |
+| `src/domain` | Pure TypeScript engine: dates, extraction, eight rules, preview overlay, reconcile, graph, follow-up body. No I/O. |
+| `src/connectors` | Jira REST v3 and Confluence readers, ADF to text, retry and error rules. |
+| `src/resolvers`, `src/storage`, `src/auth` | Forge backend: resolver functions, key-value storage, user-scoped access. |
+| `src/contract.ts` | The typed contract shared by backend and UI. |
+| `static/dateline` | Custom UI: React 19, strict TypeScript, Vite, hand-written light CSS. The Forge bridge is loaded only inside Forge. |
+| `tests` | Domain, rules, held-out evaluation, resolver tests against a faked Atlassian site, and UI tests. |
+| `manifest.yml` | `jira:globalPage`, native layout, Custom UI resource, Node 22 runtime. |
+| `planner`, `docs`, `demo`, `submission`, `video` | Plans, evidence, copyable demo records, the judge package, and the video package. |
+
