@@ -1,0 +1,33 @@
+# Dateline. Replace the app id with the value created by "forge register" (owner action).
+modules:
+  jira:globalPage:
+    - key: dateline-global-page
+      resource: main
+      resolver:
+        function: resolver
+      title: Dateline
+      layout: native
+  function:
+    - key: resolver
+      handler: resolvers/index.handler
+resources:
+  - key: main
+    path: static/dateline/dist
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  compatibility:
+    jira:
+      required: true
+    confluence:
+      required: false
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - storage:app
+    - search:confluence
+    - read:page:confluence
+    - read:confluence-content.summary
