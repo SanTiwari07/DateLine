@@ -30,3 +30,13 @@ Dateline answers one question: **can we send the Orion announcement today?** It 
 4. **Creates one guarded Jira follow-up.** Click twice and you still get one issue. The write is explicit, previewed first, and never retried automatically.
 5. **Verifies only by rechecking.** A finding closes only after Dateline re-reads the real sources and sees the disagreement gone. It never takes anyone's word for it.
 
+## A tour
+
+| | |
+| --- | --- |
+| **Overview** <br> A verdict ("Hold", with the reason), four stat cards, what each team has recorded, a pre-send checklist and recent activity. <br><img src="docs/screenshots/overview.png" alt="Overview" width="420"> | **Timeline** <br> Every launch date on one line. Hollow markers are dates Dateline deliberately ignored, so nothing is hidden. <br><img src="docs/screenshots/timeline.png" alt="Timeline" width="420"> |
+| **What-if lab** <br> Tries each candidate date as the baseline and recounts, in memory. Legal stays pending because a date cannot approve anything. <br><img src="docs/screenshots/lab.png" alt="What-if lab" width="420"> | **Impact preview** <br> Exactly what would change and what would still block, before anything is written. <br><img src="docs/screenshots/preview.png" alt="Impact preview" width="420"> |
+| **Sources** <br> Every record read, with the claim spans highlighted, and a clear note when a source could not be read. <br><img src="docs/screenshots/sources.png" alt="Sources" width="420"> | **Report** <br> A printable pre-send brief you can copy or download as Markdown, plus a CSV of findings. <br><img src="docs/screenshots/report.png" alt="Report" width="420"> |
+
+Also: **Findings** (filter by state, compare claims side by side), **Decisions**, **Activity** (every detection and verification with before and after), **Settings** (in the sample, edit a record's text and watch the recheck), a **Ctrl K** command palette, `g`-chord keyboard shortcuts and a **Help** page.
+
