@@ -123,17 +123,17 @@ A second click finds the saved request and stops. If the network drops halfway, 
 ## Architecture
 
 ```mermaid
-flowchart LR
-    J["Jira issues"] --> C["Connectors<br/>read as the signed-in user"]
-    P["Confluence pages<br/>optional"] --> C
-    C --> X["Extract claims<br/>with their exact words"]
+flowchart TB
+    J["Jira issues"] --> C["Connectors, reading as the signed-in user"]
+    P["Confluence pages, optional"] --> C
+    C --> X["Extract claims with their exact words"]
     S["Sample records"] --> X
     X --> R["Eight rules"]
     R --> F["Findings"]
-    F --> UI["Custom UI<br/>inside Jira"]
+    F --> UI["Custom UI inside Jira"]
+    K["Forge storage: setup and history"] <--> F
     UI -- "try another date" --> R
     UI -- "after your click" --> T["One Jira issue"]
-    F <--> K["Forge storage<br/>setup and history"]
 ```
 
 | Part | Built with | Where |
