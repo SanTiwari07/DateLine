@@ -23,7 +23,7 @@ Kept separate on purpose.
 `tests/resolvers.test.ts` (16 tests) mocks `@forge/api` and `@forge/kvs` with a faked Atlassian site. It covers admin gating, input validation, double click and concurrent idempotency, uncertain-write reconciliation, 429 retry, permission loss without leaking a source name, deleted issues, injected text in sources, no writes during preview, and the full create-recheck-verify lifecycle. A fake reproduces my understanding of the APIs, not the real services.
 
 ### UI (jsdom and browser)
-`tests/ui.test.tsx` (7 tests) and `tests/insights.test.ts` (8 tests). After the redesign, headless Chrome screenshots at 1440x900 covered Overview, Findings, Compare, Impact preview, Timeline, What-if lab, Sources, Report, Settings, Help and the Ctrl K palette (saved in `docs/screenshots/`), with no console errors. Overview was also viewed at 390 px width. The UI is light-theme only.
+`tests/ui.test.tsx` (7 tests) and `tests/insights.test.ts` (8 tests). After the redesign, headless Chrome screenshots at 1440x900 covered Overview, Findings, Compare, Impact preview, Timeline, What-if lab, Sources, Report, Settings, Help and the Ctrl K palette (current screenshots are in `docs/images/screens/`), with no console errors. Overview was also viewed at 390 px width. The UI is light-theme only.
 
 ### Real Atlassian site
 Run on 2026-12-22 with Forge CLI 16.2.0 on Node 26.13.0, on a new Jira Cloud test site with one account that is also the site admin. The five issues are the records in `demo/orion-jira-records.md`.

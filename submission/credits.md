@@ -14,7 +14,7 @@
 No open-source application code was copied or forked. The Forge CLI (`@forge/cli`) is used as a tool and is not shipped.
 
 ## Fonts, images, audio, icons
-None bundled in the app. The UI uses the host or system sans-serif stack. The README banner (`docs/readme/banner-*.svg`) contains lettering outlined from Bricolage Grotesque (SIL Open Font License 1.1). The Dateline mark is an original inline SVG (three offset lines and a dot).
+None bundled in the app. The UI uses the host or system sans-serif stack. The README banner (`docs/images/banner.png`) is set in Inter (SIL Open Font License 1.1). The Dateline mark is an original inline SVG (three offset lines and a dot).
 
 ## Data
 All records, names, companies, dates and quotations are fictional and written for this project. "Orion", "Atlas" and "Nimbus" are placeholder product names.

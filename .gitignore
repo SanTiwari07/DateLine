@@ -4,6 +4,7 @@ static/dateline/dist
 *.log
 .env
 video/out/
+video/archive/out/
 .claude/
 # Final video is about 100 MB; working stills are large
 video/final/*.mp4

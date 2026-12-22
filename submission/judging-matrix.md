@@ -47,7 +47,7 @@ Five equally weighted criteria (20% each). Status uses only what has actually be
 | --- | --- | --- |
 | One decision maps to many commitments | Impact map | Verified in sample |
 | Independent approval survives a proposed fix | preview keeps Legal pending | Verified by test |
-| Comparison with named alternatives | `planner/competitive-analysis.md` | Based on public listings read 2026-12-20; undocumented features marked unknown |
+| Comparison with named alternatives | `docs/competitive-analysis.md` | Based on public listings read 2026-12-20; undocumented features marked unknown |
 
 ### Presentation
 

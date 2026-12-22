@@ -13,7 +13,7 @@ Legend: done = verified by a command or inspection; open = not done; owner = onl
 | Manifest icon reference removed | done | `manifest.yml` |
 | `forge lint` | done | no issues, 22 Dec 2026 |
 | Replace placeholder app id via `forge register` | done | `manifest.yml` |
-| Screenshots in repo | done | `docs/screenshots/`, `docs/readme/` |
+| Screenshots in repo | done | `docs/images/screens/` |
 | Narrow-width, 200% zoom, light theme, keyboard check | open | |
 
 ## Real-site verification (22 Dec 2026)
@@ -45,4 +45,4 @@ Legend: done = verified by a command or inspection; open = not done; owner = onl
 
 | Item | Status |
 | --- | --- |
-| planner/, docs/, demo/, submission/, video/ | written (see `docs/verification.md` for run results) |
+| docs/, demo/, submission/, video/ | written (see `docs/verification.md` for run results) |

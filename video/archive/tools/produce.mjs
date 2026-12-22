@@ -1,6 +1,6 @@
 // Records the Dateline sample workspace with effects and mixes in the narration.
 // Usage: PW_DIR=<dir with node_modules/playwright-core> node produce.mjs <workdir> [final.mp4]
-// Needs: Chrome, ffmpeg, narration WAVs from make-voice.ps1 in video/out/voice.
+// Needs: Chrome, ffmpeg, narration WAVs from make-voice.ps1 in video/archive/out/voice.
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';

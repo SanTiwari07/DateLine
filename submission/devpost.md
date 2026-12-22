@@ -60,6 +60,6 @@ Broader phrasing and language coverage, more source types, an optional read-only
 
 ## Accuracy notes for the owner
 
-- Do not describe Dateline as the first or only tool of its kind. Competitors (Content Coherence, Winnow, PolicyTruth) cover conflicts, quotations and review tasks; see `planner/competitive-analysis.md` for what was and was not documented.
+- Do not describe Dateline as the first or only tool of its kind. Competitors (Content Coherence, Winnow, PolicyTruth) cover conflicts, quotations and review tasks; see `docs/competitive-analysis.md` for what was and was not documented.
 - Do not state a percentage accuracy.
 - Eligibility, residency, age and affiliation attestations are yours alone.

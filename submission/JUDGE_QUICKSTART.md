@@ -53,8 +53,8 @@ The app has a **Sample workspace** switch. It runs the same detection engine on 
 
 | Need | File |
 | --- | --- |
-| Rules check against the contest | `planner/rules.md` |
-| How it works | `planner/architecture.md` |
+| Rules check against the contest | `submission/rules.md` |
+| How it works | `docs/architecture.md` |
 | Data handling | `docs/privacy.md` |
 | What was and wasn't verified | `docs/verification.md` |
 | Credits and AI use | `submission/credits.md`, `docs/provenance.md` |

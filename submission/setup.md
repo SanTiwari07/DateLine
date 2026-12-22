@@ -1,6 +1,6 @@
 # Setup: from this repo to an installable app (owner steps)
 
-Nothing here has been run against a real Atlassian site. The Forge CLI was installed locally (`@forge/cli` 14.2.0) and its flags below were read from `forge <command> --help`. Version 16.2.0 refuses to run on Node 24.15.0 ("requires ^22.23.4 || ^24.22.1 || >=26.12.1"), so either pin 14.2.0 or upgrade Node.
+These steps were run on a real Jira Cloud site on 22 December 2026 with Forge CLI 16.2.0 on Node 26.13.0; results are in `docs/verification.md`. CLI 16.2.0 refuses to run on Node 24.15.0 ("requires ^22.23.4 || ^24.22.1 || >=26.12.1"), so either pin 14.2.0 or upgrade Node.
 
 Steps marked **OWNER** need your identity, credentials or an irreversible account action. They were deliberately not performed on your behalf.
 
@@ -64,9 +64,9 @@ If you want the Confluence comparison, run the same install for `--product confl
 
 ## 6. Distribution for judges (OWNER)
 
-Judges must be able to install without help. In the Developer Console open the app, then Distribution, enable distribution and Sharing, and copy the install link. Test the link from a second account on a clean site before submitting. Record the exact link in `submission/devpost.md`. It is not in this repo because it does not exist yet.
+Judges must be able to install without help. In the Developer Console open the app, then Distribution, enable distribution and Sharing, and copy the install link. Test the link from a second account on a clean site before submitting. Record the exact link in `submission/devpost.md`. The current link is in `submission/INSTALL_LINK.txt`.
 
-Per `planner/rules.md`, do not claim Marketplace listing. The compatibility model (Jira required, Confluence optional) is declared in the manifest but unproven until deploy.
+Per `submission/rules.md`, do not claim Marketplace listing. The compatibility model (Jira required, Confluence optional) is declared in the manifest. The deployed app runs in Jira; Confluence reads have not been tested on a real site.
 
 ## 7. Seed the demo data (optional)
 
