@@ -4,3 +4,4 @@ static/dateline/dist
 *.log
 .env
 video/out/
+.claude/
