@@ -119,6 +119,20 @@ Open <http://localhost:3000>. The **Sample workspace** runs the *real* engine in
 5. Edit the Legal record to say the decision is approved and check again. Every configured check passes. That is not a launch approval, and Dateline says so.
 6. Press **Ctrl K**, type `atlas`, and run a different scenario through the same engine.
 
+## Keyboard shortcuts
+
+| Keys | Action |
+| --- | --- |
+| `Ctrl K` / `Cmd K` | Search and jump anywhere (pages, findings, initiatives) |
+| `?` | Open Help |
+| `Esc` | Close dialogs, leave focus view |
+| `g` then `o` | Go to Overview |
+| `g` then `f` | Go to Findings |
+| `g` then `l` | Go to What-if lab |
+| `g` then `r` | Go to Report |
+
+Routes are shareable hashes such as `#/findings/<finding id>/compare`, so a link to a finding opens straight to it.
+
 ## How it works
 
 ```
