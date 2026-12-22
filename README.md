@@ -158,6 +158,24 @@ Jira issues + optional Confluence pages        read as the signed-in user
 - **Guarded writes.** Creating the follow-up uses an idempotency token (`FAIL_IF_EXISTS` in Forge storage), records intent first, makes a single POST with no automatic retry, and labels the issue `dateline-<12 hex>` with a `[dateline:<token>]` body marker so a recheck can find it.
 - **Verification by evidence.** Reconcile states are *verified*, *recurred*, *insufficient evidence* and *dismissed*. Only a recheck of the real sources can produce *verified*.
 
+## Live mode: the backend
+
+In live mode the UI talks to Forge resolver functions through the Forge bridge. Each resolver returns a typed success or a safe failure that carries only a trace id, so error text never leaks record contents.
+
+| Resolver | Purpose |
+| --- | --- |
+| `bootstrap` | Load configuration and what the current user is allowed to do |
+| `searchIssues`, `searchPages` | Find Jira issues and Confluence pages to add as sources (as the user) |
+| `saveInitiative`, `deleteInitiative` | Manage initiatives. Needs Jira administrator permission, checked on the server every time |
+| `check` | Read the sources, run the rules, compare with stored state and return findings |
+| `preview` | Run the same engine with in-memory overrides. Never writes |
+| `listProjects`, `assignable` | Offer only projects and assignees the user can actually use for a follow-up |
+| `prepareFollowUp` | Build the exact follow-up text on the server for review |
+| `createFollowUp`, `reconcileFollowUp` | Create the one Jira task, and resolve the uncertain case where a write may have succeeded |
+| `dismissFinding`, `reopenFinding` | Set a finding aside or bring it back, after proving the viewer can read every source behind it |
+
+Reads use `api.asUser()`, so Dateline can only see what the person using it can see. A source that cannot be read is dropped before anything is computed, and the check is reported as incomplete without naming that source.
+
 ## Project layout
 
 | Path | What lives there |
