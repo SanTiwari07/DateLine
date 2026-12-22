@@ -1,25 +1,46 @@
-# Voiceover script (about 3:45 at a calm pace, around 430 words)
+# Voiceover script
 
-**[1] 0:00**
-Can we send the Orion announcement today? That is the question a launch manager has to answer, and the answer is spread across Jira issues and Confluence pages.
+This is the exact text spoken in `dateline-demo.mp4` (2:49, about 330 words). `narration.json` is the source; `tools/make-voice.ps1` turns it into audio with a local synthetic voice (Microsoft Ravi, en-IN, Windows speech). Times are where each line starts in the final video.
 
-**[2] 0:20**
-Marketing promised customers 22 January. Sales says 18 January. Operations plans to deliver on 15 January. And Legal has not signed off. Nobody lied. The records just drifted.
+The voice is synthetic and the video says so. Replace it with a human voice by recording each line and re-running `tools/remux.mjs`, if you prefer.
 
-**[3] 0:50**
-Dateline reads the sources you choose, as you, and lists the disagreements. Here are two findings. Open the date finding. Each promise sits beside its exact source text, so you can check it yourself. Why flagged explains the rule. It also shows what was left out on purpose: Support's date is for a different audience, the archived plan is superseded, and the training date is a different milestone.
+**[0:01] intro**
+Meet Dateline: the pre-send check for launch announcements.
 
-**[4] 1:30**
-Now the useful part. What if the baseline moves to 15 January? This is a preview. Nothing is written. Marketing and Sales would agree. But Legal sign-off is independent, and it still blocks.
+**[0:06] s1**
+Every launch has the same quiet problem. Marketing and Sales promise customers one date. Operations plans to deliver on another. And Legal has not signed off. The truth is scattered across Jira and Confluence.
 
-**[5] 2:10**
-When you are ready, Dateline creates one Jira follow-up for this finding. It is created once, even if you click twice. Here is the issue it created.
+**[0:22] s2**
+Dateline reads the records you choose, as you, and answers on one page. For Orion in India: hold. Two customer promises differ from the delivery baseline, and Legal sign-off is still pending.
 
-**[6] 2:40**
-Someone fixes the real record. Now we check again. Dateline does not take our word for it. It rereads the sources, and only then marks the finding verified, with the before and after values.
+**[0:38] s3**
+Each team's promise sits beside the exact words that say it, and how many days it is off. The pre-send checklist shows what is clear, what is blocking, and what is still waiting.
 
-**[7] 3:10**
-Legal approves. We check again. All configured checks pass. That tells you what was checked and when. It is not a launch approval. That decision stays with you.
+**[0:50] s4**
+Open the date conflict to see every claim next to its source text. Why flagged explains the rule, and what was ignored on purpose: a training date, and an archived plan.
 
-**[8] 3:30**
-This is not one hard-coded demo. Here is a different scenario, Atlas, through the same engine. Detection is rule-based and tuned for English phrasing, so it will miss some wording. Held-out results are published in the repository. Dateline: find the disagreement, preview the fix, verify the result.
+**[1:03] s5**
+The timeline puts every date on one line. Hollow markers are dates Dateline deliberately ignored, so nothing is hidden from you.
+
+**[1:13] s6**
+Now the useful part. The what-if lab tries each date as the baseline and recounts, in memory. With fifteen January, both promises agree. Legal stays pending, because a date cannot approve anything. Nothing is written to Jira.
+
+**[1:31] s7**
+When you are ready, Dateline shows exactly what it would write, then creates one Jira follow-up. Click twice and you still get one. In this sample workspace, it records a simulated receipt.
+
+**[1:46] s8**
+A finding closes only on evidence. Operations updates its record to fifteen January, and Dateline rechecks the sources before it marks the date conflict verified.
+
+**[1:58] s9**
+Legal approves, we check again, and every configured check passes. That describes what was compared, never a launch approval. That decision stays with you.
+
+**[2:11] s10**
+Activity keeps every detection and verification, with before and after. The report turns it into a pre-send brief you can print, copy, or download.
+
+**[2:23] s11**
+Press Control K to jump anywhere. And it is not one hard-coded demo: here is a different scenario, Atlas, through the same engine.
+
+**[2:33] outro**
+Dateline is deterministic and permission-aware, and it never writes without your click. Find the disagreement. Preview the fix. Verify the result.
+
+Total: 345 words.
