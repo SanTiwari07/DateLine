@@ -96,3 +96,21 @@ Jira issues + optional Confluence pages        read as the signed-in user
 | `manifest.yml` | `jira:globalPage`, native layout, Custom UI resource, Node 22 runtime. |
 | `planner`, `docs`, `demo`, `submission`, `video` | Plans, evidence, copyable demo records, the judge package, and the video package. |
 
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `npm run ui:dev` | Serve the UI with the Sample workspace |
+| `npm test` | 75 tests in 6 files (domain, rules, held-out, resolvers, insights, UI) |
+| `npm run lint` | ESLint with zero warnings allowed |
+| `npm run typecheck` | Strict TypeScript |
+| `npm run ui:build` | Build the Custom UI to `static/dateline/dist` |
+| `npm run forge:lint` | `forge lint` (needs `forge login`) |
+| `npm run verify` | All of the above |
+
+## Testing and evaluation
+
+- The domain engine, the eight rules and the connector/resolver layer are covered by unit tests. The resolver tests run against a **faked Atlassian site**, including permission loss, idempotent follow-up creation and recheck.
+- A held-out set of 20 small synthetic scenarios is scored per rule and written to [`docs/eval-results.md`](docs/eval-results.md). It is small and synthetic, so read it as a regression guard, not as a claim about real-world accuracy.
+- What was and was not verified is recorded plainly in [`docs/verification.md`](docs/verification.md).
+
