@@ -256,6 +256,24 @@ Scopes requested: `read:jira-work`, `write:jira-work`, `read:jira-user`, `storag
 - To add a rule: define its claim extraction in `src/domain/extract.ts`, its finding logic in `src/domain/engine.ts` (with a "Rule:" line and an "Excluded:" line in `whyFlagged`), then add positive, negative and ambiguous cases in `tests/rules.test.ts` and a held-out case in `tests/fixtures/heldout.ts`.
 - Keep `src/domain` free of I/O. It is shared by the Forge backend and the browser Sample workspace.
 
+## FAQ
+
+**Does it use AI?** No model is called for detection. The same records always give the same findings. (The project itself was built with AI assistance, which is disclosed in `docs/provenance.md`.)
+
+**Will it change my Jira or Confluence data?** Not unless you click to create the follow-up, after reviewing it. Checks, previews, timelines and reports only read.
+
+**What if I cannot see one of the records?** It is left out for you, the check says it is incomplete, and the missing record is not named. Anything that depends on it is hidden from you.
+
+**Can it say a launch is approved?** No. When all configured checks pass it says exactly that: what was compared and when. Approving a launch is a human decision.
+
+**Why did it ignore a date I can see?** Open **Why flagged** on the finding. Ignored statements are listed with reasons (a different milestone, a different region, a superseded plan).
+
+**Does it work in other languages?** Detection is tuned for English phrasing, so other languages are not understood yet.
+
+**Can I try it without Atlassian?** Yes. `npm run ui:dev` opens the Sample workspace.
+
+**Is the demo video a live site?** No. It shows the Sample workspace and a simulated task, and says so.
+
 ## Privacy and provenance
 
 - Records are read as the signed-in user and are not sent to any external service. Detection runs entirely in Atlassian's Forge runtime, with no AI model call.
