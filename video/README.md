@@ -2,11 +2,28 @@
 
 | Item | State |
 | --- | --- |
-| `out/dateline-sample-walkthrough.mp4` | **Exists.** 104 s, 1440x810, silent, captions burned in, recorded on the redesigned UI. Shows the **Sample workspace** only (the Sample strip is visible throughout): overview and checklist, Compare and Why flagged, Timeline, What-if lab, 15 Jan preview, simulated follow-up (SAMPLE-1), source edit, recheck, Legal approval, all checks passed, Activity, Report, Ctrl K palette, Atlas scenario. Not committed (git-ignored). |
-| Live-site footage | **Does not exist.** Needs the app installed on a real site (owner login). |
-| Voiceover | **Not recorded.** Script in `voiceover.md`. |
-| Final submission cut | **Not made.** Target 3:45 and under 5:00 total. Add voiceover and, if the owner installs the app, live segments for steps 5 and 6 of the storyboard. |
+| `dateline-demo.mp4` | **Exists.** 2:49, 1920x1080, H.264 with AAC audio, about 17 MB. Shows the **Sample workspace** only (the Sample strip is visible throughout). Intro card, the Orion problem, the verdict page, Compare and Why flagged, Timeline, What-if lab, a read-only 15 Jan preview, a simulated follow-up (`SAMPLE-1`), source edit and recheck, Legal approval and all checks passed, Activity, Report, the Ctrl K palette, the Atlas scenario, and an outro card. Effects: animated cursor and click ripples, spotlight rings, callout badges, animated lower-third captions, a progress bar and title-card transitions |
+| `captions.srt` | **Exists.** Generated from the same timing as the audio. Upload it with the video as the caption track |
+| `dateline-demo-poster.png` | Frame from the title card, usable as a thumbnail starting point (see `thumbnail-brief.md`) |
+| Voiceover | **Recorded with a synthetic voice** (Microsoft Ravi, en-IN, local Windows speech). Script in `voiceover.md`. Say "synthetic voice" in the Devpost text |
+| Live-site footage | **Does not exist.** Needs the app installed on a real site (owner login) |
+| YouTube upload | **Not done. Owner action.** The rules need a public YouTube link under 5 minutes |
+| `out/dateline-sample-walkthrough.mp4` | Older silent 104 s draft, git-ignored, superseded |
 
-Re-record with `node record-sample-demo.mjs <outdir>` (needs `playwright-core`, Chrome, and the UI served on http://localhost:3000 via `npm run ui:dev -- --port 3000`). It writes a webm; convert with ffmpeg.
+## Rebuild the video
 
-The walkthrough shows a simulated task, not a Jira issue. Do not describe it as a live demo.
+Needs Node, Chrome, ffmpeg, `playwright-core` (installed outside the project), and Windows for the voice.
+
+```powershell
+npm run ui:dev -- --port 3000                                   # in one terminal
+powershell -File video/tools/make-voice.ps1                      # narration.json -> video/out/voice/*.wav
+$env:PW_DIR = "<folder containing node_modules/playwright-core>"
+node video/tools/produce.mjs <workdir> video/dateline-demo.mp4   # record, mix, write captions
+node video/tools/remux.mjs <workdir> video/dateline-demo.mp4     # redo only the audio mix and captions
+```
+
+Scene length follows the narration length, so editing a line in `narration.json` and re-running keeps picture and voice in step.
+
+## Honest-label rules
+
+The video shows a **simulated** task (`SAMPLE-1`), not a Jira issue, and it says "in this sample workspace". It must never be described as a live demo or as footage from a real Atlassian site. It makes no claim to be the first or the only tool of its kind and does not claim perfect accuracy.
