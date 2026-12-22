@@ -132,3 +132,22 @@ Then open the Developer Console, **Distribution**, **Sharing**, to get the insta
 
 Scopes requested: `read:jira-work`, `write:jira-work`, `read:jira-user`, `storage:app`, `search:confluence`, `read:page:confluence`, `read:confluence-content.summary`.
 
+## Privacy and provenance
+
+- Records are read as the signed-in user and are not sent to any external service. Detection runs entirely in Atlassian's Forge runtime, with no AI model call.
+- The only data Dateline stores is its own: settings, finding state, an activity log and the follow-up idempotency token. See [`docs/privacy.md`](docs/privacy.md).
+- This project was built with AI assistance. That is disclosed in [`docs/provenance.md`](docs/provenance.md), and third-party libraries are listed in [`submission/credits.md`](submission/credits.md).
+
+## Known limitations
+
+- Detection reads plain English sentences, labeled lines and table rows. It does not understand arbitrary prose, non-English text or negation beyond common phrasings, and it will miss some wording.
+- The live path has been tested against a faked Atlassian site, **not yet against a real one**. Deployment, install, cross-user permissions and the Confluence-optional compatibility are unproven until the owner deploys.
+- The Rovo agent, Jira issue panel and Confluence contextual entry point are not built.
+- Atlas and Nimbus run in the Sample workspace only. Live setup supports any initiative you configure.
+- The demo video shows the Sample workspace and a simulated task, not a real Jira issue.
+
+## Team
+
+Built for Atlassian Codegeist 2026 by **Sanskar Tiwari** ([@SanTiwari07](https://github.com/SanTiwari07)) and **Shambhavi Patil** ([@Shambhavi500](https://github.com/Shambhavi500)).
+
+Submission status and the remaining owner steps are in [`submission/release-checklist.md`](submission/release-checklist.md).
