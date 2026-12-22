@@ -114,3 +114,21 @@ Jira issues + optional Confluence pages        read as the signed-in user
 - A held-out set of 20 small synthetic scenarios is scored per rule and written to [`docs/eval-results.md`](docs/eval-results.md). It is small and synthetic, so read it as a regression guard, not as a claim about real-world accuracy.
 - What was and was not verified is recorded plainly in [`docs/verification.md`](docs/verification.md).
 
+## Deploy to your own Atlassian site
+
+These steps need your own Atlassian account, so they are not automated here. Full detail is in [`submission/setup.md`](submission/setup.md).
+
+```powershell
+npm run verify
+forge login            # needs your own Atlassian API token
+forge register         # then replace the placeholder app id in manifest.yml
+npm run ui:build
+forge lint
+forge deploy -e production
+forge install -e production -p Jira -s <your-site>.atlassian.net
+```
+
+Then open the Developer Console, **Distribution**, **Sharing**, to get the install link. Confluence is optional: with no Confluence connected, Dateline works from Jira alone and reports coverage accordingly.
+
+Scopes requested: `read:jira-work`, `write:jira-work`, `read:jira-user`, `storage:app`, `search:confluence`, `read:page:confluence`, `read:confluence-content.summary`.
+
