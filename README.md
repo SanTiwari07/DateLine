@@ -79,6 +79,28 @@ Detection is rule based. Each rule has a narrow definition so that a finding can
 
 Two behaviours apply to every rule. If a date is ambiguous (for example `03/09/2027`), Dateline uses the locale configured for the initiative and shows the interpretation, and if it cannot decide it raises a review item instead of guessing. And a rule only compares claims that share the same release, region, cohort and milestone.
 
+## Worked example: Orion
+
+The built-in Orion scenario is small enough to follow by hand. These are its six records (all synthetic):
+
+| Record | Team | Role | What it says |
+| --- | --- | --- | --- |
+| OPS-12 Delivery record | Operations | baseline | Orion Plus available in India on **22 January 2027** |
+| Campaign brief | Marketing | commitment | Launches in India on **15 January 2027**; campaign marked ready to send |
+| SALES-7 Sales playbook | Sales | commitment | Tell customers launch is **15 January 2027** |
+| LEGAL-3 Sign-off | Legal | gate | Sign-off required before the India announcement; **decision pending** |
+| SUP-4 Support readiness | Support | reference | Support training is on 12 January 2027 |
+| Archived launch plan | Programme office | reference, superseded | Launches on 8 January 2027 |
+
+What Dateline concludes:
+
+- **Hold.** Two customer promises (Marketing and Sales) are **7 days earlier** than the 22 January baseline, and Legal sign-off is still pending. That gives two open findings: the date conflict and the pending approval.
+- It **ignores, and says why**, the Support date (a training milestone, not the customer launch) and the archived plan (superseded).
+- In the **What-if lab**, a baseline of 15 January makes 2 of 2 promises agree, while 22 January leaves 0 of 2. Legal stays pending either way, because a date cannot approve anything.
+- After Operations updates its record to 15 January and you check again, the date finding becomes **verified**. Once Legal approves and you check again, every configured check passes. The checklist then reads as compared and clear. It is still not a launch approval; that decision stays with a person.
+
+The other two scenarios exercise different rules through the same engine. **Atlas** is about a partner-certification requirement that one record requires and another waives, plus two records naming different owners for onboarding. **Nimbus** is about the same date written in different formats, with a security review as its gate.
+
 ## Try it in two minutes (no Atlassian account)
 
 ```powershell
